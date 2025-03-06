@@ -1,0 +1,30 @@
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Types\bin\Debug\Types.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Types\bin\Debug\Types.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Types\obj\Debug\Types.csprojAssemblyReference.cache
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Types\obj\Debug\Types.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Types\obj\Debug\Types.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Types\bin\Debug\Types.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Types\bin\Debug\Types.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.csprojAssemblyReference.cache
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Types\bin\Debug\Types.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Types\bin\Debug\Types.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Types\obj\Debug\Types.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Types\bin\Debug\Types.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Types\bin\Debug\Types.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Types\obj\Debug\Types.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Types\obj\Debug\Types.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\bin\Debug\Types.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\bin\Debug\Types.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.pdb

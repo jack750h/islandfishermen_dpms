@@ -1,0 +1,34 @@
+﻿@model Model.Group
+
+@{
+    ViewBag.Title = "Create Group";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "ListGroups", null, new { @class = "btn btn-secondary mb-3", @style = "display:block;" })
+        <h2>Create Group</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group row">
+                    <div class="col">
+                        @Html.EditorFor(model => model.GroupName, new { htmlAttributes = new { @class = "form-control", @placeholder = "Group Name..." } })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">@ViewBag.Msg</div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-plus-circle"></i> Create
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

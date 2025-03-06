@@ -1,0 +1,31 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "11651d81-77dc-47fa-8b5d-96d0367f947a": {
+      "ProjectGuid": "11651d81-77dc-47fa-8b5d-96d0367f947a",
+      "DisplayName": "WebFrontEnd",
+      "ColorIndex": 0
+    },
+    "37310fb6-6c32-435a-9960-38f60c3529c4": {
+      "ProjectGuid": "37310fb6-6c32-435a-9960-38f60c3529c4",
+      "DisplayName": "Model",
+      "ColorIndex": 1
+    },
+    "8be7291f-f96c-4770-967f-32027df13c05": {
+      "ProjectGuid": "8be7291f-f96c-4770-967f-32027df13c05",
+      "DisplayName": "Repository",
+      "ColorIndex": 2
+    },
+    "051dddc3-4fae-4025-83cd-d2e3303dbb2b": {
+      "ProjectGuid": "051dddc3-4fae-4025-83cd-d2e3303dbb2b",
+      "DisplayName": "Service",
+      "ColorIndex": 3
+    },
+    "224ae457-6412-4664-ba66-b7a5f02a09dd": {
+      "ProjectGuid": "224ae457-6412-4664-ba66-b7a5f02a09dd",
+      "DisplayName": "DAL",
+      "ColorIndex": 4
+    }
+  },
+  "NextColorIndex": 5
+}

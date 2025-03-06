@@ -1,0 +1,45 @@
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\bin\Debug\DAL.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\bin\Debug\DAL.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\bin\Debug\Types.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\bin\Debug\Types.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\obj\Debug\DAL.csprojAssemblyReference.cache
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\obj\Debug\DAL.csproj.CopyComplete
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\obj\Debug\DAL.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\DAL\obj\Debug\DAL.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\DAL.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\DAL.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\Types.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\Types.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.csprojAssemblyReference.cache
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.csproj.CopyComplete
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\DAL.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\DAL.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\Types.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\bin\Debug\Types.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.csproj.CopyComplete
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\DAL\obj\Debug\DAL.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\bin\Debug\DAL.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\bin\Debug\DAL.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\bin\Debug\Types.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\bin\Debug\Types.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\obj\Debug\DAL.csproj.Up2Date
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\obj\Debug\DAL.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\DAL\obj\Debug\DAL.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\bin\Debug\DAL.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\bin\Debug\DAL.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\bin\Debug\Types.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\bin\Debug\Types.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\obj\Debug\DAL.csproj.Up2Date
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\obj\Debug\DAL.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\DAL\obj\Debug\DAL.pdb

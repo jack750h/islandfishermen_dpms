@@ -1,0 +1,75 @@
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Service.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Service.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Model.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Repository.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Types.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\DAL.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Model.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Repository.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\Types.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\bin\Debug\DAL.pdb
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\obj\Debug\Service.csprojAssemblyReference.cache
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\obj\Debug\Service.csproj.CoreCompileInputs.cache
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\obj\Debug\Service.csproj.CopyComplete
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\obj\Debug\Service.dll
+C:\Advatek\Intern2021\EastCoastWildBlueberries\EastCoastWildBlueberry\Service\obj\Debug\Service.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Service.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Service.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Model.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Repository.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Types.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\DAL.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Model.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Repository.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Types.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\DAL.pdb
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.csprojAssemblyReference.cache
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.csproj.CoreCompileInputs.cache
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.csproj.CopyComplete
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.dll
+C:\Advatek\Intern2021\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Service.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Service.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Model.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Repository.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Types.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\DAL.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Model.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Repository.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\Types.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\bin\Debug\DAL.pdb
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.csproj.AssemblyReference.cache
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.csproj.CoreCompileInputs.cache
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.csproj.CopyComplete
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.dll
+C:\Mike_Wilson\BaseNtierASPMVCWithLogin\BaseProject\Service\obj\Debug\Service.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Service.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Service.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Model.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Repository.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Types.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\DAL.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Model.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Repository.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\Types.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\bin\Debug\DAL.pdb
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\obj\Debug\Service.csproj.AssemblyReference.cache
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\obj\Debug\Service.csproj.CoreCompileInputs.cache
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\obj\Debug\Service.csproj.Up2Date
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\obj\Debug\Service.dll
+C:\Projects\Island Fishermen\IslandFishermenDPMS\Service\obj\Debug\Service.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Service.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Service.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Model.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Repository.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Types.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\DAL.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Model.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Repository.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\Types.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Debug\DAL.pdb
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Debug\Service.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Debug\Service.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Debug\Service.csproj.Up2Date
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Debug\Service.dll
+C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Debug\Service.pdb

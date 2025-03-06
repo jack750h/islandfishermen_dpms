@@ -1,0 +1,37 @@
+﻿@model Model.GroupMember
+
+@{
+    ViewBag.Title = "Add Group Member";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "GroupDetails", null, new { @class = "btn btn-secondary mb-3", @style = "display:block;" })
+        <h2>Add Group Member to: <strong>@ViewBag.GroupID - @ViewBag.GroupName</strong></h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("model.GroupID", (int)ViewBag.GroupID)
+            @Html.Hidden("groupName", (string)ViewBag.GroupName)
+
+            <div class="form-group row">
+                <label for="ContactID" class="col-form-label col-md-2">
+                    <i class="fas fa-user-plus"></i> Select Contact
+                </label>
+                <div class="col-md-10">
+                    @Html.DropDownList("ContactID", new SelectList(ViewBag.AlertContacts, "ContactID", "ContactName"), new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="text-danger">@ViewBag.Msg</div>
+
+            <div class="form-group">
+                <div class="col">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-plus-circle"></i> Add Member
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
