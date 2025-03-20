@@ -1,0 +1,206 @@
+@model IEnumerable<Model.Station>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fr-ca">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="15;" />
+    <script type="text/javascript" data-cfasync="false" src="~/Content/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" data-cfasync="false" src="~/Content/dragscrollable.js"></script>
+    <script type="text/javascript" data-cfasync="false" src="~/Content/jquery.scrollsync.js"></script>
+    <script type="text/javascript" data-cfasync="false" src="~/Content/jquery.smartresizeandscroll.js"></script>
+    <script type="text/javascript" data-cfasync="false" src="~/Content/jquery.dragscroll.min.js"></script>
+    <link href="~/Content/Styles.css" rel="stylesheet" type="text/css" />
+    <script src="https://kit.fontawesome.com/94bbd66ab0.js" crossorigin="anonymous"></script>
+    <script type="text/javascript" data-cfasync="false">
+        var _factions = new Array();
+
+        $('#viewport').scroll(function () {
+            $('#viewport').toggle();
+        });
+
+
+        $(function () {
+            $('#viewport').
+                scrollsync({
+                    targetSelector: '#viewport',
+                    axis: 'x'
+                });
+            $('#viewport').
+                dragscrollable({
+                    dragSelector: '.dragger',
+                    acceptPropagatedEvent: false
+                });
+            $('#panel').
+                scrollsync({
+                    targetSelector: '#panel',
+                    axis: 'x'
+                });
+            $('#panel').
+                dragscrollable({
+                    dragSelector: '.dragger:first',
+                    acceptPropagatedEvent: true
+                });
+
+        });
+
+        $(document).ready(function () {
+            // Set the initial zoom level
+            zoom();
+
+            // Set the initial scroll position without animation
+            $("#viewport").scrollTop(1500 - (($(window).height()) * 1));
+            $("#viewport").scrollLeft(1200 - (($(window).width()) * 1));
+        });
+
+        function scrMapTo(x, y) {
+            $("#viewport").animate({
+                scrollTop: y - (($(window).height()) * 1),
+                scrollLeft: x - (($(window).width()) * 1)
+            }, 500);
+        }
+
+        function makeSVG(tag, attrs) {
+            var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+            for (var k in attrs)
+                el.setAttribute(k, attrs[k]);
+            return el;
+        }
+
+        function zoom() {
+            document.body.style.zoom = "40%"
+        }
+
+    </script>
+    <title>Westmorland Plant Map</title>
+
+</head>
+
+@functions{
+    private string GetFillColour(decimal temp, decimal oL, decimal oH, decimal wL, decimal wH, int stationID, bool enabled)
+    {
+        if (enabled == false)
+            return "#282928";//black - 282928
+        else if (temp >= oL && temp <= oH)
+            return "#17ff0f";//green - 17ff0f
+        else if (temp >= wL && temp < oL)
+        {
+            return "#ffeb0f";//yellow - ffeb0f
+        }
+        else if (temp > oH && temp <= wH)
+        {
+            return "#ffeb0f";//yellow - ffeb0f
+        }
+        else
+        {
+            return "#fc0000";//red - fc0000
+
+        }
+    }
+}
+
+<body onload="zoom()">
+    <div id="viewport">
+        <div id="mapa" class="dragger">
+        </div>
+        <svg id="_mapa" class="dragger" xmlns="http://www.w3.org/2000/svg">
+
+            @foreach (var item in Model)
+            {
+                if (item.StationType == 1 || item.StationType == 2)//advatek or downing temp
+                {
+                    <polygon class="polyArea"
+                             id="@item.StationID"
+                             onclick="window.parent.open('@Url.Action("EditStation","Station", new { stationID = item.StationID })', '_blank')"
+                             name="@item.StationID"
+                             points="@item.Points"
+                             stroke="black" stroke-width="5"
+                             @Html.Raw($"fill='{GetFillColour(item.Temp, item.OptimalLow, item.OptimalHigh, item.WarningLow, item.WarningHigh, item.StationID, item.Enabled)}'")
+                             opacity="0.7" style="cursor: pointer;">
+                        <title>
+                            @item.EnglishName @if (item.Enabled)
+                            {@Html.Raw($"&#10;Current Temperature: {@item.Temp} &deg;{@item.Unit}")}
+                        </title>
+                    </polygon>
+                }
+                if (item.StationType == 3 && item.BeltHertz > 0.0m)//laitram when belt is running
+                {
+                    <polygon class="polyArea"
+                             id="@item.StationID"
+                             onclick="window.parent.open('@Url.Action("EditStation","Station", new { stationID = item.StationID })', '_blank')"
+                             name="@item.StationID"
+                             points="@item.Points"
+                             stroke="black" stroke-width="5"
+                             @Html.Raw($"fill='{GetFillColour(item.Temp, item.OptimalLow, item.OptimalHigh, item.WarningLow, item.WarningHigh, item.StationID, item.Enabled)}'")
+                             opacity="0.7" style="cursor: pointer;">
+                        <title>
+                            @item.EnglishName @if (item.Enabled)
+                            {@Html.Raw($"&#10;Current Temperature: {@item.Temp} &deg;{@item.Unit}")}
+                        </title>
+                    </polygon>
+                }
+                if (item.StationType == 3 && item.BeltHertz <= 0.0m)//laitram when belt is not running
+                {
+                    <!--when the belt is not running, show no colour-->
+                    <polygon class="polyArea"
+                             id="@item.StationID"
+                             onclick="window.parent.open('@Url.Action("EditStation","Station", new { stationID = item.StationID })', '_blank')"
+                             name="@item.StationID"
+                             points="@item.Points"
+                             stroke="black" stroke-width="5"
+                             @Html.Raw($"fill='#282928'")
+                             opacity="0.7" style="cursor: pointer;">
+                        <title>
+                            @item.EnglishName @if (item.Enabled)
+                            {@Html.Raw($"&#10;Current Temperature: {@item.Temp} &deg;{@item.Unit}")}
+                        </title>
+                    </polygon>
+                }
+                //stationType 4 = piece count
+                //stationType 5 = FO
+                if (item.StationType == 6)//PSI Boiler Room
+                {
+                    <polygon class="polyArea"
+                             id="@item.StationID"
+                             onclick="window.parent.open('@Url.Action("EditStation","Station", new { stationID = item.StationID })', '_blank')"
+                             name="@item.StationID"
+                             points="@item.Points"
+                             stroke="black" stroke-width="5"
+                             @Html.Raw($"fill='{GetFillColour(item.Temp, item.OptimalLow, item.OptimalHigh, item.WarningLow, item.WarningHigh, item.StationID, item.Enabled)}'")
+                             opacity="0.7" style="cursor: pointer;">
+                        <title>
+                            @item.EnglishName @if (item.Enabled)
+                            {@Html.Raw($"&#10;Current Pressure: {@item.Temp} PSI")}
+                        </title>
+                    </polygon>
+                }
+                if (item.StationType == 7)//Water Meter
+                {
+                    string[] words = @item.Points.Split(',');
+
+                    string strX = (Convert.ToInt32(words[0]) + 300).ToString();
+                    string strY = (Convert.ToInt32(words[1]) + 30).ToString();
+                    <g>
+                        <polygon class="polyArea"
+                                 id="@item.StationID"
+                                 onclick="window.parent.open('@Url.Action("EditStation","Station", new { stationID = item.StationID })', '_blank')"
+                                 name="@item.StationID"
+                                 points="@item.Points"
+                                 stroke="black" stroke-width="5"
+                                 @Html.Raw($"fill='{GetFillColour(item.Temp, item.OptimalLow, item.OptimalHigh, item.WarningLow, item.WarningHigh, item.StationID, item.Enabled)}'")
+                                 opacity="0.7" style="cursor: pointer;">
+                        </polygon>
+                        <text x="@strX" y="@strY" dominant-baseline="middle" font-size="34px" fill="black" text-anchor="middle">@(item.Temp.Equals(999.999M) ? item.Temp.ToString() : Convert.ToInt32(item.Temp).ToString()) ga in the last 5 minutes</text>
+                    </g>
+                }
+            }
+        </svg>
+    </div>
+</body>
+</html>
