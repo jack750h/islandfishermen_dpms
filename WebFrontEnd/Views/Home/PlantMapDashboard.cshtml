@@ -1,0 +1,14 @@
+﻿@{
+    ViewBag.Title = "Plant Map Dashboard";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h2 class="text-center">Plant Map Dashboard</h2>
+        <br />
+        <iframe src="http://localhost:52134/Home/PlantMap" height="1000px" width="100%"></iframe>
+        @*@<br />
+            <iframe src="https://server.advatek.westmorlandfisheries.ca:3055/grafana/d/aR9VHbAIz/plantmapgraphs?orgId=1&kiosk&theme=light" height="480px" width="100%"></iframe>*@
+    </div>
+</div> 

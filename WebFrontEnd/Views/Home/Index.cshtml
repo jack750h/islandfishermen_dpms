@@ -31,6 +31,14 @@
             </div>
             <div class="card border-dark text-center">
                 <div class="card-body zoom">
+                    <i class="fad fa-calculator-alt fa-3x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876; --fa-secondary-opacity: 1; --fa-primary-opacity: .5;"></i>
+                    @Html.ActionLink("Go", "PieceCount", "PieceCount", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Piece Count</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
                     <i class="fas fa-cog fa-3x" style="color: #000000;"></i>
                     @Html.ActionLink("Go", "Setup", "Home", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
                     <h5 class="card-title">Setup</h5>
