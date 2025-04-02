@@ -172,6 +172,7 @@
     <Content Include="Content\Images\advatek systemsw.png" />
     <Content Include="Content\Images\AlertZones.png" />
     <Content Include="Content\Site.css" />
+    <Content Include="Content\Styles.css" />
     <Content Include="Global.asax" />
     <Content Include="ReportViewerWebForm.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
@@ -214,9 +215,12 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AlertController.cs" />
+    <Compile Include="Controllers\CubePieceCountController.cs" />
     <Compile Include="Controllers\DataController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\PieceCountController.cs" />
+    <Compile Include="Controllers\ScaleWeightController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -228,15 +232,15 @@
     <None Include="packages.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Home\Login\Index.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Login\NoPermission.cshtml" />
-    <Content Include="Views\Login\ManageAccounts.cshtml" />
-    <Content Include="Views\Login\CreateAccount.cshtml" />
-    <Content Include="Views\Login\EditAccount.cshtml" />
+    <Content Include="Views\Home\Login\NoPermission.cshtml" />
+    <Content Include="Views\Home\Login\ManageAccounts.cshtml" />
+    <Content Include="Views\Home\Login\CreateAccount.cshtml" />
+    <Content Include="Views\Home\Login\EditAccount.cshtml" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.1.min.map" />
-    <Content Include="Views\Login\Enable2FA.cshtml" />
+    <Content Include="Views\Home\Login\Enable2FA.cshtml" />
     <Content Include="Views\Station\ListStations.cshtml" />
     <Content Include="Views\Station\EditStation.cshtml" />
     <Content Include="Views\Station\AlertSilenced.cshtml" />
@@ -249,6 +253,8 @@
     <Content Include="Views\Alert\GroupDetails.cshtml" />
     <Content Include="Views\Alert\AddGroupMember.cshtml" />
     <Content Include="Views\Home\Setup.cshtml" />
+    <Content Include="Views\CubePieceCount\CubePieceCount.cshtml" />
+    <Content Include="Views\ScaleWeight\ScaleWeight.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -273,6 +279,10 @@
       <Project>{223b4e79-74f7-4103-bf33-eec6fe22b2da}</Project>
       <Name>Types</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\CubePieceCountReport.rdlc" />
+    <EmbeddedResource Include="Reports\ScaleWeightReport.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

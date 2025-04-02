@@ -28,7 +28,8 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = TempData["Msg"].ToString();
 
             //ViewBag.ReportViewer = GeneratePieceCountReport(DateTime.Today.ToString("yyyy-MM-dd"));
-            PlotGraph(DateTime.Today, DateTime.Today);
+            //PlotGraph(DateTime.Today, DateTime.Today);
+            PlotCubeCountGraph(DateTime.Today);
 
             return View();
         }
@@ -53,7 +54,8 @@ namespace WebFrontEnd.Controllers
             }
 
             //ViewBag.ReportViewer = GeneratePieceCountReport(date.Value.ToString("yyyy-MM-dd"));
-            PlotGraph(date, date_1);
+            //PlotGraph(date, date_1);
+            PlotCubeCountGraph(date);
 
             return View();
         }
@@ -102,6 +104,32 @@ namespace WebFrontEnd.Controllers
             ViewBag.Dataset2 = JsonConvert.SerializeObject(dataset2Dict);
             ViewBag.DateInitial = DataPoints.DateInitial;
             ViewBag.DateCompare = DataPoints.DateCompare;
+
+            return View();
+        }
+
+        public ActionResult PlotCubeCountGraph(DateTime? date)
+        {
+            var selectedDate = date ?? DateTime.Now;
+
+
+            var DataPoints = service.RetrieveCubePieceCount(selectedDate.ToString("yyyy-MM-dd"));
+
+            var dataset1Dict = DataPoints.GraphData_1
+                .ToDictionary(d => d.GroupTimeStamp.ToString("HH:mm"), d => d.TotalPieceCount);
+           
+
+            var labels = DataPoints.GraphData_1
+                .Select(d => d.GroupTimeStamp.ToString("HH:mm"))
+                .OrderBy(x => x)
+                .ToList();
+
+            // Pass data as ViewBag to the view
+            ViewBag.Labels = JsonConvert.SerializeObject(labels);
+            ViewBag.Dataset1 = JsonConvert.SerializeObject(dataset1Dict);
+            //ViewBag.Dataset2 = JsonConvert.SerializeObject(dataset2Dict);
+            ViewBag.DateInitial = DataPoints.DateInitial;
+            //ViewBag.DateCompare = DataPoints.DateCompare;
 
             return View();
         }

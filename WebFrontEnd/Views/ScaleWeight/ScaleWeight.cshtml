@@ -1,0 +1,116 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Scale Weight";
+
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+
+        <div style="margin-top:20px; overflow-y: auto; width: 100%; height: 500px">
+            <canvas id="scaleWeightChart"></canvas>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10" style="margin-bottom: 10px">
+                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                    </div>
+                    @*<div class="col-md-10">
+                            Date to compare:  @Html.TextBox("date_1", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                        </div>*@
+
+                    <div class="col-md-2">
+                        <input type="submit" class="btn btn-secondary btn-block btn-full-width" value="Search" />
+                    </div>
+                </div>
+                <div class="row">
+                    <p class="text-danger mt-1">@ViewBag.Msg</p>
+                </div>
+            </div>
+        }
+        <h2 class="text-center">Scale Weight</h2>
+        <br />
+        <div class="reportViewContainer">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+        var labels = @Html.Raw(ViewBag.Labels);
+        var dataset1Data = @Html.Raw(ViewBag.Dataset1);
+        var dateInitial = '@ViewBag.DateInitial';
+
+
+        var ctx = document.getElementById('scaleWeightChart').getContext('2d');
+
+        var chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: dateInitial,
+                        data: dataset1Data,
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderWidth: 2,
+                        fill: false,
+                        pointRadius: 2
+                    },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+
+                        title: {
+                            display: true,
+                            text: 'Time'
+                        },
+                        ticks: {
+                            source: 'data', // Ensures only your data points are plotted
+                            autoSkip: false, // Prevents automatic skipping of ticks
+                            maxRotation: 45, // Rotate labels if needed to fit
+                            minRotation: 0
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Weight'
+                        },
+                        beginAtZero: true,
+
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        align: 'center',
+                        labels: {
+                            padding: 20,
+                            font: {
+                                size: 14,
+                                family: 'Arial'
+                            }
+                        },
+                        onClick: (e) => {
+                            return false;
+                        },
+                    }
+                }
+            }
+        });
+    });
+</script>
+

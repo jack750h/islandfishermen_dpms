@@ -42,9 +42,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertRepo.cs" />
+    <Compile Include="CubePieceCountRepo.cs" />
     <Compile Include="LoginRepo.cs" />
     <Compile Include="PieceCountRepo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ScaleWeightRepo.cs" />
     <Compile Include="StationRepo.cs" />
   </ItemGroup>
   <ItemGroup>

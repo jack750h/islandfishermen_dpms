@@ -44,6 +44,12 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult ScaleWeightCount()
+        {
+            Session["Redirect"] = "ScaleWeightCount";
+            return View();
+        }
+
         //public ActionResult FOs()
         //{
         //    if (Session["Username"] == null || (bool)Session["DPMSHomeRead"] == false)

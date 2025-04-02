@@ -1,14 +1,13 @@
 ﻿.polyArea:hover {
     opacity: 1;
 }
-
+ 
 * {
     padding: 0;
     margin: 0;
     border: none;
-    overflow: hidden;
     font-family: Tahoma;
-}
+} 
 
 #viewport {
 /*    position: relative;*/
@@ -146,4 +145,12 @@
 
 .chartContainer {
    
+}
+
+.reportViewContainer {
+    padding: 0;
+    margin: 0;
+    border: none;
+    overflow: auto;
+    font-family: Tahoma;
 }
