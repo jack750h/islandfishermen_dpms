@@ -249,6 +249,13 @@
     <Content Include="Views\Home\Setup.cshtml" />
     <Content Include="Views\CubePieceCount\CubePieceCount.cshtml" />
     <Content Include="Views\ScaleWeight\ScaleWeight.cshtml" />
+    <Content Include="Views\Login\CreateAccount.cshtml" />
+    <Content Include="Views\Login\EditAccount.cshtml" />
+    <Content Include="Views\Login\Enable2FA.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Login\ManageAccounts.cshtml" />
+    <Content Include="Views\Login\NoPermission.cshtml" />
+    <Content Include="Views\PieceCount\PieceCount.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
