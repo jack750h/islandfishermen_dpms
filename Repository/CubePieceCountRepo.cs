@@ -1,0 +1,102 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class CubePieceCountRepo
+    {
+        private readonly DataAccess db;
+
+        public CubePieceCountRepo()
+        {
+            db = new DataAccess();
+        }
+
+        private static CubeGraphData SerializedCubeGraphData(DataRow row)
+        {
+            return new CubeGraphData
+            {
+                GroupTimeStamp = Convert.ToDateTime(row["GroupedTimeStamp"]),
+                Sorter_01L_Added = row["Sorter_01L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_01L_Added"]) : 0,
+                Sorter_02L_Added = row["Sorter_02L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_02L_Added"]) : 0,
+                Sorter_03L_Added = row["Sorter_03L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_03L_Added"]) : 0,
+                Sorter_04L_Added = row["Sorter_04L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_04L_Added"]) : 0,
+                Sorter_05L_Added = row["Sorter_05L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_05L_Added"]) : 0,
+                Sorter_06L_Added = row["Sorter_06L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_06L_Added"]) : 0,
+                Sorter_07L_Added = row["Sorter_07L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_07L_Added"]) : 0,
+                Sorter_08L_Added = row["Sorter_08L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_08L_Added"]) : 0,
+                Sorter_09L_Added = row["Sorter_09L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_09L_Added"]) : 0,
+                Sorter_10L_Added = row["Sorter_10L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_10L_Added"]) : 0,
+                Sorter_11L_Added = row["Sorter_11L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_11L_Added"]) : 0,
+                Sorter_12L_Added = row["Sorter_12L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_12L_Added"]) : 0,
+                Sorter_13L_Added = row["Sorter_13L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_13L_Added"]) : 0,
+                Sorter_14L_Added = row["Sorter_14L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_14L_Added"]) : 0,
+                Sorter_15L_Added = row["Sorter_15L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_15L_Added"]) : 0,
+                Sorter_16L_Added = row["Sorter_16L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_16L_Added"]) : 0,
+                Sorter_17L_Added = row["Sorter_17L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_17L_Added"]) : 0,
+                Sorter_18L_Added = row["Sorter_18L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_18L_Added"]) : 0,
+                Sorter_19L_Added = row["Sorter_19L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_19L_Added"]) : 0,
+                Sorter_20L_Added = row["Sorter_20L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_20L_Added"]) : 0,
+                Sorter_21L_Added = row["Sorter_21L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_21L_Added"]) : 0,
+                Sorter_22L_Added = row["Sorter_22L_Added"] != DBNull.Value ? Convert.ToInt16(row["Sorter_22L_Added"]) : 0,
+                TotalPieceCount = row["Total_Piece_Count"] != DBNull.Value ? Convert.ToInt16(row["Total_Piece_Count"]) : 0
+            };
+        }
+
+        public CubePieceCount GetCubePieceCount(string date)
+        {
+
+            List<CubeGraphData> results = new List<CubeGraphData>();
+            
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@selectedDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+            
+            DataTable dt = db.GetData("spGetCubePieceCount", parms);
+            
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedCubeGraphData(row));
+            }
+
+            
+            return new CubePieceCount
+            {
+                DateInitial = date,
+                GraphData_1 = results,
+            };
+        }
+
+
+        public List<CubeGraphData> GetCubeListPieceCount(string date)
+        {
+
+            List<CubeGraphData> results = new List<CubeGraphData>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@selectedDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+
+            DataTable dt = db.GetData("spGetCubePieceCount", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedCubeGraphData(row));
+            }
+
+            return results; 
+        }
+
+    }
+}

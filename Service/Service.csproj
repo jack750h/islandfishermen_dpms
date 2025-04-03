@@ -43,9 +43,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertService.cs" />
+    <Compile Include="CubePieceCountService.cs" />
     <Compile Include="LoginService.cs" />
     <Compile Include="PieceCountService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ScaleWeightService.cs" />
     <Compile Include="StationService.cs" />
   </ItemGroup>
   <ItemGroup>

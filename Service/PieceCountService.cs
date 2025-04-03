@@ -14,10 +14,12 @@ namespace Service
     public class PieceCountService
     {
         private readonly PieceCountRepo repo;
+        private readonly CubePieceCountRepo cube_repo;
 
         public PieceCountService()
         {
             repo = new PieceCountRepo();
+            cube_repo = new CubePieceCountRepo();
         }
 
         public List<PieceCountEmplTotals> GetPieceCountEmplTotals(string date)
@@ -43,6 +45,18 @@ namespace Service
                 QuarterHourStart = x.QuarterHourSeries.ToString("yyyy-MM-ddTHH:mm:ss"),
                 x.Today
             }).ToList();
+            return chartObject;
+        }
+
+        public CubePieceCount RetrieveCubePieceCount(string date1)
+        {
+            var chartObject = cube_repo.GetCubePieceCount(date1);
+            chartObject.GraphData_1.Select(x => new
+            {
+                TimeStart = x.GroupTimeStamp.ToString("yyyy-MM-ddTHH:mm:ss"),
+                x.TotalPieceCount
+            }).ToList();
+            
             return chartObject;
         }
     }
