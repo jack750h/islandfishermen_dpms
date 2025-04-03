@@ -15,7 +15,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ScaleWeight()
         {
-            //if (Session["Username"] == null || (bool)Session["DPMSPieceCountRead"] == false)
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
@@ -32,7 +31,6 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult ScaleWeight(DateTime? date, DateTime? date_1)
         {
-            //if (Session["Username"] == null || (bool)Session["DPMSPieceCountRead"] == false)
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
@@ -41,12 +39,6 @@ namespace WebFrontEnd.Controllers
                 TempData["Msg"] = "A date must be selected!";
                 return RedirectToAction("ScaleWeight");
             }
-            //if (date.Value > DateTime.Today)
-            //{
-            //    TempData["Msg"] = "The selected date cannot be in the future!";
-            //    TempData["Msg"] = "The selected date cannot be in the future!";
-            //    return RedirectToAction("ScaleWeight");
-            //}
 
             ViewBag.ReportViewer = GenerateScaleWeightReport(date.Value.ToString("yyyy-MM-dd"));
             PlotScaleWeightGraph(date);

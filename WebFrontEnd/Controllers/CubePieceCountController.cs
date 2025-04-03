@@ -19,7 +19,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CubePieceCount()
         {
-            //if (Session["Username"] == null || (bool)Session["DPMSPieceCountRead"] == false)
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
@@ -36,7 +35,6 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult CubePieceCount(DateTime? date, DateTime? date_1)
         {
-            //if (Session["Username"] == null || (bool)Session["DPMSPieceCountRead"] == false)
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
@@ -53,7 +51,6 @@ namespace WebFrontEnd.Controllers
             }
 
             ViewBag.ReportViewer = GeneratePieceCountReport(date.Value.ToString("yyyy-MM-dd"));
-            //PlotGraph(date, date_1);
             PlotCubeCountGraph(date);
 
             return View();
@@ -70,7 +67,6 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\CubePieceCountReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("PieceCountTotals", service.GetPieceCountStationTotals(date)));
-            //reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProdTotals", service.GetPieceCountProdTotals(date)));
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
             reportViewer.LocalReport.SetParameters(repDateTime);
 
@@ -97,9 +93,7 @@ namespace WebFrontEnd.Controllers
             // Pass data as ViewBag to the view
             ViewBag.Labels = JsonConvert.SerializeObject(labels);
             ViewBag.Dataset1 = JsonConvert.SerializeObject(dataset1Dict);
-            //ViewBag.Dataset2 = JsonConvert.SerializeObject(dataset2Dict);
             ViewBag.DateInitial = DataPoints.DateInitial;
-            //ViewBag.DateCompare = DataPoints.DateCompare;
 
             return View();
         }

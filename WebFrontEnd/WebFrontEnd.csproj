@@ -232,15 +232,9 @@
     <None Include="packages.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Home\Login\Index.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Home\Login\NoPermission.cshtml" />
-    <Content Include="Views\Home\Login\ManageAccounts.cshtml" />
-    <Content Include="Views\Home\Login\CreateAccount.cshtml" />
-    <Content Include="Views\Home\Login\EditAccount.cshtml" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.1.min.map" />
-    <Content Include="Views\Home\Login\Enable2FA.cshtml" />
     <Content Include="Views\Station\ListStations.cshtml" />
     <Content Include="Views\Station\EditStation.cshtml" />
     <Content Include="Views\Station\AlertSilenced.cshtml" />
