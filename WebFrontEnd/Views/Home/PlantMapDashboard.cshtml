@@ -7,8 +7,16 @@
         <br />
         <h2 class="text-center">Plant Map Dashboard</h2>
         <br />
-        <iframe src="http://localhost:52134/Home/PlantMap" height="1000px" width="100%"></iframe>
-        @*@<br />
-            <iframe src="https://server.advatek.westmorlandfisheries.ca:3055/grafana/d/aR9VHbAIz/plantmapgraphs?orgId=1&kiosk&theme=light" height="480px" width="100%"></iframe>*@
+        <iframe id="plantmap" height="1000px" width="100%"></iframe>
     </div>
-</div> 
+</div>
+
+<script>
+    // Get the current hostname and port dynamically
+    const host = window.location.hostname;
+    const port = window.location.port ? `:${window.location.port}` : ''; // Use current port if available
+    const iframeUrl = `http://${host}${port}/Home/PlantMap`; // Adjust the path as needed
+
+    // Set the iframe source dynamically
+    document.getElementById("plantmap").src = iframeUrl;
+</script>

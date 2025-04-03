@@ -167,10 +167,17 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\dragscrollable.js" />
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
     <Content Include="Content\Images\AlertZones.png" />
+    <Content Include="Content\jquery-3.6.0.js" />
+    <Content Include="Content\jquery-3.6.0.min.js" />
+    <Content Include="Content\jquery.dragscroll.js" />
+    <Content Include="Content\jquery.dragscroll.min.js" />
+    <Content Include="Content\jquery.scrollsync.js" />
+    <Content Include="Content\jquery.smartresizeandscroll.js" />
     <Content Include="Content\Site.css" />
     <Content Include="Content\Styles.css" />
     <Content Include="Global.asax" />
@@ -256,6 +263,8 @@
     <Content Include="Views\Login\ManageAccounts.cshtml" />
     <Content Include="Views\Login\NoPermission.cshtml" />
     <Content Include="Views\PieceCount\PieceCount.cshtml" />
+    <Content Include="Views\Home\PlantMap.cshtml" />
+    <Content Include="Views\Home\PlantMapDashboard.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
