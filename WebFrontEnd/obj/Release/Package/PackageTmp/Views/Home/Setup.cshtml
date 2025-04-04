@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Setup";
+}
+<style>
+    .zoom {
+        transition: transform .2s;
+        margin: 0 auto;
+    }
+
+        .zoom:hover {
+            transform: scale(1.1);
+        }
+</style>
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary mb-3", @style = "display:block;" })
+        <br /><br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fa-solid fa-location-dot fa-3x" style="color: #000000;"></i>
+                    @Html.ActionLink("Go", "ListStations", "Station", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Manage Stations</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fa-solid fa-phone-volume fa-3x" style="color: #000000;"></i>
+                    @Html.ActionLink("Go", "ListContacts", "Alert", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Manage Alert Contacts</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fa-solid fa-people-group fa-3x" style="color: #000000;"></i>
+                    @Html.ActionLink("Go", "ListGroups", "Alert", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Manage Alert Groups</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

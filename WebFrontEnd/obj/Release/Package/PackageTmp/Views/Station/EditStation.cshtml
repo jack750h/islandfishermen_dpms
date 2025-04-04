@@ -1,0 +1,292 @@
+﻿@model Model.Station
+
+@{
+    ViewBag.Title = "Edit Station";
+}
+
+<div class="card border-dark">
+    <div class="card-body text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    @Html.ActionLink("Back", "ListStations", "Station", null, new { @class = "btn btn-secondary mb-3", @style = "display:block;" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <h2>Edit Station</h2>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col">
+                    <p><strong>IP:</strong> @Model.IPAddress</p>
+                </div>
+                <div class="col">
+                    @if ((bool)Model.Enabled)
+                    {
+                        @Html.ActionLink("Disable Station", "EnableDisableStation", new { stationID = (int)Model.StationID, value = false }, new { @class = "btn btn-success" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Enable Station", "EnableDisableStation", new { stationID = (int)Model.StationID, value = true }, new { @class = "btn btn-danger" })
+                    }
+                </div>
+                <div class="col">
+                    <p><strong>Camera:</strong> <a class="btn btn-primary" href="">View</a></p>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col">
+                    <p><strong>Current Temp:</strong> @ViewBag.Temp</p>
+                </div>
+                <div class="col">
+                    @Html.ActionLink("Temperature Report", "StationTempReportDates", "Temperature", new { stationID = (int)Model.StationID }, new { @class = "btn btn-secondary" })
+                </div>
+                <div class="col">
+                    <!--nothing-->
+                </div>
+            </div>
+        </div>
+        <br /><br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-horizontal">
+                @Html.HiddenFor(model => model.StationID)
+
+                <div class="row form-group">
+                    <div class="col-2">
+                        <label for="FrenchName" class="control-label col">
+                            <i class="fas fa-flag"></i>
+                            @Html.DisplayNameFor(model => model.FrenchName)
+                        </label>
+                    </div>
+                    <div class="col">
+                        @Html.EditorFor(model => model.FrenchName, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                <div class="row form-group">
+                    <div class="col-2">
+                        <label for="EnglishName" class="control-label col">
+                            <i class="fas fa-flag-usa"></i>
+                            @Html.DisplayNameFor(model => model.EnglishName)
+                        </label>
+                    </div>
+                    <div class="col">
+                        @Html.EditorFor(model => model.EnglishName, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                <div class="row form-group">
+                    <div class="col-2">
+                        <label for="StationType" class="control-label col">
+                            <i class="fas fa-building"></i>
+                            @Html.DisplayNameFor(model => model.StationType)
+                        </label>
+                    </div>
+                    <div class="col">
+                        @Html.DropDownList("StationType", new SelectList(ViewBag.StationTypes, "StationTypeID", "StationTypeName"), new { @class = "form-control" })
+                    </div>
+                </div>
+                <br /><hr /><br />
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="form-check form-switch me-3">
+                                @Html.CheckBoxFor(model => model.AllowSilence, new { @class = "form-check-input", id = "allowSilence" })
+                                <label class="form-check-label" for="allowSilence">
+                                    <i class="fas fa-bell-slash me-2"></i>
+                                    @Html.DisplayNameFor(model => model.AllowSilence)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="form-check form-switch me-3">
+                                @Html.CheckBoxFor(model => model.AutoReEnableAlerts, new { @class = "form-check-input", id = "autoReEnableAlerts" })
+                                <label class="form-check-label" for="autoReEnableAlerts">
+                                    <i class="fas fa-toggle-on me-2"></i>
+                                    Automatically Unsilence Alerts
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row form-group align-items-center">
+                    <div class="col">
+                        <label for="TimeBeforeAlarm" class="control-label col">
+                            <i class="fas fa-clock"></i>
+                            @Html.DisplayNameFor(model => model.TimeBeforeAlarm)
+                        </label>
+                    </div>
+                    <div class="col">
+                        @Html.EditorFor(model => model.TimeBeforeAlarm, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                    <div class="col">
+                        <label for="TimeBetweenAlarm" class="control-label col">
+                            <i class="fas fa-bell"></i>
+                            @Html.DisplayNameFor(model => model.TimeBetweenAlarm)
+                        </label>
+                    </div>
+                    <div class="col">
+                        @Html.EditorFor(model => model.TimeBetweenAlarm, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br /><hr /><br />
+                @if (Model.StationType != 3)
+                {
+                    <div class="row form-group">
+                        <div class="col">
+                            <label for="WarningLow" class="control-label col">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                @Html.DisplayNameFor(model => model.WarningLow)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.WarningLow, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label for="OptimalLow" class="control-label col">
+                                <i class="fas fa-thermometer-empty"></i>
+                                @Html.DisplayNameFor(model => model.OptimalLow)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.OptimalLow, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label for="OptimalHigh" class="control-label col">
+                                <i class="fas fa-thermometer-full"></i>
+                                @Html.DisplayNameFor(model => model.OptimalHigh)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.OptimalHigh, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label for="WarningHigh" class="control-label col">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                @Html.DisplayNameFor(model => model.WarningHigh)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.WarningHigh, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <img src="~/Content/Images/AlertZones.png" style="width:100%; height:auto;" alt="Alert Colours" />
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col">
+                            <p>TIP: Hover the  <i class="fa-solid fa-circle-question"></i> icons for more information!</p>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col">
+                            <label for="WarningLow" class="control-label col">
+                                <i class="fa-solid fa-circle-question" title="A danger alert is triggered if the temperature drops more than [X] below the setpoint. (Example: If the setpoint is 90 and Warning Low is 4, alerts occur below 86.)"></i>
+                                @Html.DisplayNameFor(model => model.WarningLow)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.WarningLow, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label for="OptimalLow" class="control-label col">
+                                <i class="fa-solid fa-circle-question" title="A warning alert is triggered if the temperature drops more than [X] below the setpoint. (Example: If the setpoint is 90 and Optimal Low is 2, warnings occur below 88.)"></i>
+                                @Html.DisplayNameFor(model => model.OptimalLow)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.OptimalLow, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label for="OptimalHigh" class="control-label col">
+                                <i class="fa-solid fa-circle-question" title="A warning alert is triggered if the temperature rises more than [X] above the setpoint. (Example: If the setpoint is 90 and Optimal High is 2, warnings occur above 92.)"></i>
+                                @Html.DisplayNameFor(model => model.OptimalHigh)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.OptimalHigh, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label for="WarningHigh" class="control-label col">
+                                <i class="fa-solid fa-circle-question" title="A danger alert is triggered if the temperature rises more than [X] above the setpoint. (Example: If the setpoint is 90 and Warning High is 4, alerts occur above 94.)"></i>
+                                @Html.DisplayNameFor(model => model.WarningHigh)
+                            </label>
+                        </div>
+                        <div class="col">
+                            @Html.EditorFor(model => model.WarningHigh, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <img src="~/Content/Images/AlertZonesLaitram.png" style="width:100%; height:auto;" alt="Alert Colours" />
+                    </div>
+                }
+                <br />
+                <div class="row form-group">
+                    <div class="col">
+                        <label for="LowerRedGroup" class="control-label col">
+                            <i class="fas fa-message-sms"></i>
+                            @Html.DisplayNameFor(model => model.LowerRedGroup)
+                        </label>
+                    </div>
+                    <div class="col">
+                        <label for="LowerYellowGroup" class="control-label col">
+                            <i class="fas fa-message-sms"></i>
+                            @Html.DisplayNameFor(model => model.LowerYellowGroup)
+                        </label>
+                    </div>
+                    <div class="col">
+                        <label for="UpperYellowGroup" class="control-label col">
+                            <i class="fas fa-message-sms"></i>
+                            @Html.DisplayNameFor(model => model.UpperYellowGroup)
+                        </label>
+                    </div>
+                    <div class="col">
+                        <label for="UpperRedGroup" class="control-label col">
+                            <i class="fas fa-message-sms"></i>
+                            @Html.DisplayNameFor(model => model.UpperRedGroup)
+                        </label>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col">
+                        @Html.DropDownList("LowerRedGroup", new SelectList(ViewBag.Groups, "GroupID", "GroupName"), new { @class = "form-control" })
+                    </div>
+                    <div class="col">
+                        @Html.DropDownList("LowerYellowGroup", new SelectList(ViewBag.Groups, "GroupID", "GroupName"), new { @class = "form-control" })
+                    </div>
+                    <div class="col">
+                        @Html.DropDownList("UpperYellowGroup", new SelectList(ViewBag.Groups, "GroupID", "GroupName"), new { @class = "form-control" })
+                    </div>
+                    <div class="col">
+                        @Html.DropDownList("UpperRedGroup", new SelectList(ViewBag.Groups, "GroupID", "GroupName"), new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

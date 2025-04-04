@@ -1,0 +1,149 @@
+﻿@model IEnumerable<Model.Station>
+
+@{
+    ViewBag.Title = "List Stations";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "Setup", "Home", null, new { @class = "btn btn-secondary mb-3", @style = "display:block;" })
+        <h2>List of Stations</h2>
+        <!-- Add the toggle button -->
+        <div class="btn-group mb-3" role="group">
+            <button id="toggleDisabled" class="btn btn-primary">
+                <i class="fas fa-eye-slash"></i> Hide Disabled Stations
+            </button>
+            <button id="toggleOffline" class="btn btn-primary">
+                <i class="fas fa-eye-slash"></i> Hide Offline Stations
+            </button>
+        </div>
+        <br />
+        <div style="height:60vh;overflow-y:scroll;">
+            <table class="table table-light table-striped">
+                <tr>
+                    <th>
+                        @Html.ActionLink("StationID", "ListStations", new { sortOrder = ViewBag.IDSortParm }, new { @class = "text-dark text-decoration-none" })
+                        <i class="fas fa-id-badge"></i>
+                    </th>
+                    <th>
+                        @Html.ActionLink("Station Name", "ListStations", new { sortOrder = ViewBag.NameSortParm }, new { @class = "text-dark text-decoration-none" })
+                        <i class="fas fa-map-marker-alt"></i>
+                    </th>
+                    <th>
+                        @Html.ActionLink("Temperature", "ListStations", new { sortOrder = ViewBag.TempSortParm }, new { @class = "text-dark text-decoration-none" })
+                        <i class="fas fa-thermometer-half"></i>
+                    </th>
+                    <th>
+                        @Html.ActionLink("Enabled", "ListStations", new { sortOrder = ViewBag.EnabledSortParm }, new { @class = "text-dark text-decoration-none" })
+                        <i class="fas fa-toggle-on"></i>
+                    </th>
+                    <th></th>
+                    <th></th>
+                </tr>
+                @foreach (var item in Model)
+                {
+                    <tr class="station-row @(item.Enabled ? "enabled-station" : "disabled-station") @(item.Temp == 999.999m ? "offline-station" : "online-station")"
+                        data-station-id="@item.StationID">
+                        <td>
+                            @Html.DisplayFor(modelItem => item.StationID)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EnglishName)
+                        </td>
+                        @if (item.Temp == 999.999m)
+                        {
+                            <td class="text-center">
+                                <span class="text-warning">
+                                    <i class="fas fa-exclamation-triangle"></i> Offline / Not Monitored
+                                </span>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Temp) &deg;C
+                            </td>
+                        }
+                        @if (item.Enabled)
+                        {
+                            <td>
+                                Yes
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                No
+                            </td>
+                        }
+                        <td>
+                            @Html.ActionLink("Edit", "EditStation", new { stationID = item.StationID }, new { @class = "btn btn-warning", @style = "color:white;" })
+                        </td>
+                        @if (!item.SilenceAlert)
+                        {
+                            <td>
+                                @Html.ActionLink("Silence Alerts", "EnableDisableAlert", new { stationID = item.StationID, value = true }, new { @class = "btn btn-success" })
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                @Html.ActionLink("Activate Alerts", "EnableDisableAlert", new { stationID = item.StationID, value = false }, new { @class = "btn btn-danger" })
+                            </td>
+                        }
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add this script at the bottom of your view -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Button elements
+        const toggleDisabledButton = document.getElementById('toggleDisabled');
+        const toggleOfflineButton = document.getElementById('toggleOffline');
+
+        // Station elements
+        const disabledStations = document.querySelectorAll('.disabled-station');
+        const offlineStations = document.querySelectorAll('.offline-station');
+
+        // State tracking
+        let showingDisabled = true;
+        let showingOffline = true;
+
+        // Toggle disabled stations
+        toggleDisabledButton.addEventListener('click', function () {
+            showingDisabled = !showingDisabled;
+
+            disabledStations.forEach(station => {
+                station.style.display = showingDisabled ? '' : 'none';
+            });
+
+            if (showingDisabled) {
+                toggleDisabledButton.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Disabled Stations';
+            } else {
+                toggleDisabledButton.innerHTML = '<i class="fas fa-eye"></i> Show Disabled Stations';
+            }
+        });
+
+        // Toggle offline stations
+        toggleOfflineButton.addEventListener('click', function () {
+            showingOffline = !showingOffline;
+
+            offlineStations.forEach(station => {
+                const stationId = station.getAttribute('data-station-id');
+                // Always show station ID 76, hide others when toggled
+                if (stationId !== '76') {
+                    station.style.display = showingOffline ? '' : 'none';
+                }
+            });
+
+            if (showingOffline) {
+                toggleOfflineButton.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Offline Stations';
+            } else {
+                toggleOfflineButton.innerHTML = '<i class="fas fa-eye"></i> Show Offline Stations';
+            }
+        });
+    });
+</script>
