@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Model.AlertContact>
+
+@{
+    ViewBag.Title = "List Contacts";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "Setup", "Home", null, new { @class = "btn btn-secondary mb-3", @style = "display:block;" })
+        <h2>List of Contacts</h2>
+        <br />
+        <p>
+            <a href="@Url.Action("CreateContact")" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Create New Contact
+            </a>
+        </p>
+        <div style="height:60vh; overflow-y:scroll;">
+            @if (Model.Count() > 0)
+            {
+                <table class="table table-light table-striped">
+                    <thead>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.ContactName)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContactNumber)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.ContactName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ContactNumber)</td>
+                                <td>
+                                    <a href="@Url.Action("EditContact", new { contactID = item.ContactID })" class="btn btn-warning" style="color:white;">
+                                        <i class="fas fa-pencil-alt"></i> Edit
+                                    </a>
+                                    <a href="@Url.Action("DeleteContact", new { contactID = item.ContactID })" class="btn btn-danger"
+                                       onclick="return confirm('Are you sure you want to delete this contact?');">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <h2 class="text-center">There are no results!</h2>
+            }
+        </div>
+    </div>
+</div>

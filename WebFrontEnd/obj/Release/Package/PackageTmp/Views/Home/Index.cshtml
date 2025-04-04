@@ -1,0 +1,59 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        <div class="card border-dark text-center mb-4">
+            <div class="card-body">
+                <p class="card-text">Welcome back, <strong><em>@ViewBag.Username</em></strong>! <i class="fad fa-smile fa-lg"></i></p>
+            </div>
+            <div class="card-footer border-dark text-muted">
+                @if (ViewBag.LastLoggedIn == null)
+                {
+                    <span>You have not previously logged in.</span>
+                }
+                else
+                {
+                    <span>Your last login was: <strong><em>@ViewBag.LastLoggedIn.ToString("MMMM dd, yyyy hh:mm tt")</em></strong></span>
+                }
+            </div>
+        </div>
+
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fas fa-map-marked-alt fa-3x" style="color: #000000;"></i>
+                    @Html.ActionLink("Go", "PlantMapDashboard", "Home", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Plant Map</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fad fa-calculator-alt fa-3x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876; --fa-secondary-opacity: 1; --fa-primary-opacity: .5;"></i>
+                    @Html.ActionLink("Go", "CubePieceCount", "CubePieceCount", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Piece Count</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fad fa-weight-hanging fa-3x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876; --fa-secondary-opacity: 1; --fa-primary-opacity: .5;"></i>
+                    @Html.ActionLink("Go", "ScaleWeight", "ScaleWeight", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Scale Weights</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body zoom">
+                    <i class="fas fa-cog fa-3x" style="color: #000000;"></i>
+                    @Html.ActionLink("Go", "Setup", "Home", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Setup</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
