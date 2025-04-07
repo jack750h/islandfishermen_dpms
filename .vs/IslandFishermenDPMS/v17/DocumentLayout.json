@@ -3,16 +3,8 @@
   "WorkspaceRootPath": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\island fishermen-coop\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\views\\home\\plantmapdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\home\\plantmapdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\island fishermen-coop\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\views\\home\\plantmap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\home\\plantmap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\island fishermen-coop\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\controllers\\stationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\stationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\island fishermen-coop\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,45 +14,19 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "StationController.cs",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Controllers\\StationController.cs",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\StationController.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Controllers\\StationController.cs",
-              "RelativeToolTip": "WebFrontEnd\\Controllers\\StationController.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAAEUAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-04T12:54:32.019Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PlantMap.cshtml",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\Home\\PlantMap.cshtml",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Home\\PlantMap.cshtml",
-              "ToolTip": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\Home\\PlantMap.cshtml",
-              "RelativeToolTip": "WebFrontEnd\\Views\\Home\\PlantMap.cshtml",
-              "ViewState": "AgIAAHgAAAAAAAAAAAAAAIcAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-04T12:42:55.624Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "PlantMapDashboard.cshtml",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\Home\\PlantMapDashboard.cshtml",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Home\\PlantMapDashboard.cshtml",
-              "ToolTip": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\Home\\PlantMapDashboard.cshtml*",
-              "RelativeToolTip": "WebFrontEnd\\Views\\Home\\PlantMapDashboard.cshtml*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\Island Fishermen-COOP\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-04T12:34:36.088Z",
+              "WhenOpened": "2025-04-07T14:31:39.476Z",
               "EditorCaption": ""
             }
           ]
