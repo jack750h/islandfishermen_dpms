@@ -30,5 +30,17 @@ namespace Service
         {
             return repo.GetScaleWeightBonusList(date);
         }
+
+        public ScaleWeightSummary GetScaleWeightSummary(string date)
+        {
+            return repo.GetScaleWeightSummary(date);
+        }
+
+        public List<ScaleWeightHourlyData> GetScaleWeightListData()
+        {
+            return repo.hourly_summaries;
+        }
+
+
     }
 }

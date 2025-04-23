@@ -86,5 +86,30 @@ namespace Model
         [Display(Name = "Date")]
         public DateTime FirstTransactionTime { get; set; }
     }
+
+    public class ScaleWeightHourlyData
+    {
+        public DateTime HourStart { get; set; }
+        public double TotalWeightPerHour { get; set; }
+        public double AverageWeightPerHour { get; set; }
+
+        [Display(Name = "Units")]
+        public string Units { get; set; }
+    }
+
+    public class ScaleWeightGrandTotalData
+    {
+        public double GrandTotalNetWeight { get; set; }
+        public double GrandAverageNetWeight { get; set; }
+    }
+
+    public class ScaleWeightSummary
+    {
+        public List<ScaleWeightHourlyData> HourlySummaries { get; set; }
+        public ScaleWeightGrandTotalData GrandTotal { get; set; }
+        public DateTime SelectedDate { get; set; }
+    }
+
+
 }
 

@@ -9,9 +9,15 @@
     <div class="card-body">
         @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
 
-        <div style="margin-top:20px; overflow-y: auto; width: 100%; height: 500px">
+        @*<div style="margin-top:20px; overflow-y: auto; width: 100%; height: 500px">
             <canvas id="scaleWeightChart"></canvas>
+        </div>*@
+
+        <div style="margin: 20px 0px; width: 100%; height: 500px; position: relative;">
+            <br />
+            <canvas id="scaleWeightChart" style="width: 100% !important; height: 100% !important;"></canvas>
         </div>
+        <br />
 
         @using (Html.BeginForm())
         {
@@ -40,70 +46,85 @@
 <script>
 
     $(document).ready(function () {
+        @*var labels = @Html.Raw(ViewBag.Labels);
+        var dataset1Data = @Html.Raw(ViewBag.Dataset1);
+        var dateInitial = '@ViewBag.DateInitial';*@
+
         var labels = @Html.Raw(ViewBag.Labels);
         var dataset1Data = @Html.Raw(ViewBag.Dataset1);
+        var dataset2Data = @Html.Raw(ViewBag.Dataset2);
         var dateInitial = '@ViewBag.DateInitial';
+
+        var totalMin = @ViewBag.TotalMin;
+        var totalMax = @ViewBag.TotalMax;
+        var avgMin = @ViewBag.AvgMin;
+        var avgMax = @ViewBag.AvgMax;
 
 
         var ctx = document.getElementById('scaleWeightChart').getContext('2d');
 
-        var chart = new Chart(ctx, {
-            type: 'line',
+        var mixedChart = new Chart(ctx, {
+            type: 'bar',
             data: {
                 labels: labels,
                 datasets: [
                     {
-                        label: dateInitial,
+                        label: 'Total Count',
+                        type: 'line',
                         data: dataset1Data,
+                        yAxisID: 'yTotal',
                         borderColor: 'rgba(255, 99, 132, 1)',
                         backgroundColor: 'rgba(255, 99, 132, 0.2)',
-                        borderWidth: 2,
                         fill: false,
-                        pointRadius: 2
+                        tension: 0.4,
+                        borderWidth: 2
                     },
+                    {
+                        label: 'Average Count',
+                        type: 'line',
+                        data: dataset2Data,
+                        yAxisID: 'yAverage',
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    x: {
-
+                    yTotal: {
+                        type: 'linear',
+                        position: 'left',
                         title: {
                             display: true,
-                            text: 'Time'
+                            text: 'Total Pieces'
                         },
+   
                         ticks: {
-                            source: 'data', // Ensures only your data points are plotted
-                            autoSkip: false, // Prevents automatic skipping of ticks
-                            maxRotation: 45, // Rotate labels if needed to fit
-                            minRotation: 0
+                            color: 'rgba(255, 99, 132, 1)'
                         }
                     },
-                    y: {
+                    yAverage: {
+                        type: 'linear',
+                        position: 'right',
                         title: {
                             display: true,
-                            text: 'Weight'
+                            text: 'Average Pieces'
                         },
-                        beginAtZero: true,
-
+      
+                        ticks: {
+                            color: 'rgba(54, 162, 235, 1)'
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
                     }
                 },
                 plugins: {
                     legend: {
-                        display: true,
-                        position: 'top',
-                        align: 'center',
-                        labels: {
-                            padding: 20,
-                            font: {
-                                size: 14,
-                                family: 'Arial'
-                            }
-                        },
-                        onClick: (e) => {
-                            return false;
-                        },
+                        display: true
                     }
                 }
             }

@@ -37,5 +37,33 @@ namespace Service
 
             return chartObject;
         }
+
+        public List<CubePieceCountSummary> GetCubePieceCountSummary(string date1)
+        {
+            var data = cube_repo.GetCubePieceCountSummary(date1);
+            return data;
+        }
+
+        public (List<CubePieceCountSummary>, List<CubePieceCountSummary>, List<CubePieceCountSummary>) RetrieveCubePieceCountSummary(string date1)
+        {
+            var cubeData = cube_repo.GetCubePieceCountSummary(date1);
+            var totalPieces = cubeData;
+            var averagePieces = cubeData;
+            totalPieces.Select(x => new
+            {
+                TimeStart = x.GroupTimeStamp.ToString("yyyy-MM-ddTHH:mm:ss"),
+                x.TotalPieceCount
+
+            }).ToList();
+
+            averagePieces.Select(x => new
+            {
+                TimeStart = x.GroupTimeStamp.ToString("yyyy-MM-ddTHH:mm:ss"),
+                x.AveragePieceCount
+
+            }).ToList();
+
+            return (cubeData, totalPieces, averagePieces);
+        }
     }
 }

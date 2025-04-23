@@ -95,4 +95,16 @@ namespace Model
         [Display(Name = "TotalPieceCount")]
         public int TotalPieceCount { get; set; }
     }
+
+    public class CubePieceCountSummary
+    {
+        [Display(Name = "GroupTimeStamp")]
+        public DateTime GroupTimeStamp { get; set; }
+
+        [Display(Name = "TotalPieceCount")]
+        public int TotalPieceCount { get; set; }
+
+        [Display(Name = "AveragePieceCount")]
+        public double AveragePieceCount { get; set; }
+    }
 }

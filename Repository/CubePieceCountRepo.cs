@@ -50,6 +50,16 @@ namespace Repository
             };
         }
 
+        private static CubePieceCountSummary SerializedCubePieceCountSummary(DataRow row)
+        {
+            return new CubePieceCountSummary
+            {
+                GroupTimeStamp = Convert.ToDateTime(row["GroupedTimeStamp"]),
+                TotalPieceCount = row["TotalPieces"] != DBNull.Value ? Convert.ToInt16(row["TotalPieces"]) : 0,
+                AveragePieceCount = row["AveragePerSorter"] != DBNull.Value ? Convert.ToDouble(row["AveragePerSorter"]) : 0.0
+            };
+        }
+
         public CubePieceCount GetCubePieceCount(string date)
         {
 
@@ -96,6 +106,28 @@ namespace Repository
             }
 
             return results; 
+        }
+
+
+        public List<CubePieceCountSummary> GetCubePieceCountSummary(string date)
+        {
+
+            List<CubePieceCountSummary> results = new List<CubePieceCountSummary>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@selectedDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+
+            DataTable dt = db.GetData("spGenerateCubePieceCount", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedCubePieceCountSummary(row));
+            }
+
+            return results;
         }
 
     }

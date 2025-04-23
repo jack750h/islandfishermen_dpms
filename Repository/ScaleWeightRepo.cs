@@ -3,6 +3,7 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,10 +14,12 @@ namespace Repository
     public class ScaleWeightRepo
     {
         private readonly DataAccess db;
+        public List<ScaleWeightHourlyData> hourly_summaries;
 
         public ScaleWeightRepo()
         {
             db = new DataAccess();
+            hourly_summaries = new List<ScaleWeightHourlyData>();
         }
 
         private static ScaleWeightGraphData SerializedScaleWeightGraphData(DataRow row)
@@ -82,6 +85,47 @@ namespace Repository
                 AverageGrossWeight = row["AverageGrossWeight"] != DBNull.Value ? Convert.ToDouble(row["AverageGrossWeight"]) : 0.0
 
             };
+        }
+
+
+
+        public ScaleWeightSummary GetScaleWeightSummary(string date)
+        {
+            
+            var selectedDate = DateTime.Parse(date);
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@Date", SqlDbType.Date) { Value = selectedDate }
+            };
+
+            var (hourlySummaries, grandTotal) = DbHelper.ExecuteTwoResultSets(
+                "spGetScaleWeightSummary",
+                parameters,
+                reader => new ScaleWeightHourlyData
+                {
+                    HourStart = reader.GetDateTime(0),
+                    TotalWeightPerHour = reader.IsDBNull(1) ? 0 : reader.GetDouble(1),
+                    AverageWeightPerHour = reader.IsDBNull(2) ? 0 : reader.GetDouble(2),
+                    Units = reader.IsDBNull(3) ? "" : reader.GetString(3)
+                },
+                reader => new ScaleWeightGrandTotalData
+                {
+                    GrandTotalNetWeight = reader.IsDBNull(0) ? 0 : reader.GetDouble(0),
+                    GrandAverageNetWeight = reader.IsDBNull(1) ? 0 : reader.GetDouble(1)
+                }
+            );
+            hourly_summaries = hourlySummaries;
+            return new ScaleWeightSummary
+            {
+                SelectedDate = selectedDate,
+                HourlySummaries = hourlySummaries,
+                GrandTotal = grandTotal
+            };
+        }
+
+        public List<ScaleWeightHourlyData> scaleWeightList()
+        {
+            return hourly_summaries;
         }
 
     }
