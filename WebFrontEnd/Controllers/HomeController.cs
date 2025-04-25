@@ -50,6 +50,12 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult Baader()
+        {
+            Session["Redirect"] = "Baader";
+            return View();
+        }
+
         //public ActionResult FOs()
         //{
         //    if (Session["Username"] == null || (bool)Session["DPMSHomeRead"] == false)

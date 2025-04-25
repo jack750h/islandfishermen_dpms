@@ -1,0 +1,46 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Baader";
+}
+
+<div class="card border-dark shadow-sm">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h5 class="card-title text-center">Baader</h5>
+        <br />
+        <div class="container">
+            <div class="row g-4">
+                <!-- Image 1 -->
+                <div class="col-md-6">
+                    <div class="card border-dark h-100 text-center shadow-sm">
+                        <img src="~/Images/Machine1.bmp" class="card-img-top img-fluid" alt="Machine 1" style="object-fit: cover; height: 100%;">
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="col-md-6">
+                    <div class="card border-dark h-100 text-center shadow-sm">
+                        <img src="~/images/Machine2.bmp" class="card-img-top img-fluid" alt="Machine 2" style="object-fit: cover; height: 100%;">
+                    </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="col-md-6">
+                    <div class="card border-dark h-100 text-center shadow-sm">
+                        <img src="~/images/Machine3.bmp" class="card-img-top img-fluid" alt="Machine 3" style="object-fit: cover; height: 100%;">
+
+                    </div>
+                </div>
+
+                <!-- Image 4 -->
+                <div class="col-md-6">
+                    <div class="card border-dark h-100 text-center shadow-sm">
+                        <img src="~/images/Machine4.bmp" class="card-img-top img-fluid" alt="Machine 4" style="object-fit: cover; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

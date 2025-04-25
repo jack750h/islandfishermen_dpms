@@ -158,12 +158,3 @@
     width: 100% !important;
     table-layout: fixed;
 }
-
-#scaleWeightChart {
-    border: 1px dashed red;
-    background-color: #f9f9f9;
-    display: block;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 400px;
-}
