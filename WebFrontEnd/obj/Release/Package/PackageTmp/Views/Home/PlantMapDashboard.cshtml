@@ -12,11 +12,28 @@
 </div>
 
 <script>
+    function generateUrl(page) {
+        const url = window.location;
+        const host = url.hostname; // Extract hostname (e.g., example.com)
+        const port = url.port ? `:${url.port}` : ""; // Extract port (if available)
+        let subfolders = url.pathname.split("/").filter(part => part); // Extract subfolders
+
+        // Replace the last part (if exists), otherwise just use the page
+        if (subfolders.length > 0) {
+            subfolders[subfolders.length - 1] = page;
+        } else {
+            subfolders.push(page);
+        }
+
+        // Reconstruct base URL
+        return `${url.protocol}//${host}${port}/${subfolders.join("/")}`;
+    }
+
     // Get the current hostname and port dynamically
     const host = window.location.hostname;
-    const port = window.location.port ? `:${window.location.port}` : ''; // Use current port if available
-    const iframeUrl = `http://${host}${port}/Home/PlantMap`; // Adjust the path as needed
+    const port = window.location.port ? `:${window.location.port}` : ''; 
+    const iframeUrl = `http://${host}${port}/Home/PlantMap`; 
 
     // Set the iframe source dynamically
-    document.getElementById("plantmap").src = iframeUrl;
+    document.getElementById("plantmap").src = generateUrl("PlantMap");
 </script>

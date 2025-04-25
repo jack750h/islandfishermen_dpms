@@ -151,6 +151,19 @@
     padding: 0;
     margin: 0;
     border: none;
-    overflow: auto;
     font-family: Tahoma;
+}
+
+.reportViewContainer table {
+    width: 100% !important;
+    table-layout: fixed;
+}
+
+#scaleWeightChart {
+    border: 1px dashed red;
+    background-color: #f9f9f9;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 400px;
 }
