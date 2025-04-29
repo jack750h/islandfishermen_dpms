@@ -106,5 +106,8 @@ namespace Model
 
         [Display(Name = "AveragePieceCount")]
         public double AveragePieceCount { get; set; }
+
+        [Display(Name = "ActiveDevice")]
+        public int ActiveDevice { get; set; }
     }
 }

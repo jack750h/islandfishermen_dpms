@@ -181,10 +181,12 @@
     <Content Include="Content\Site.css" />
     <Content Include="Content\Styles.css" />
     <Content Include="Global.asax" />
+    <Content Include="Images\DateTime.bmp" />
     <Content Include="Images\Machine1.bmp" />
     <Content Include="Images\Machine2.bmp" />
     <Content Include="Images\Machine3.bmp" />
     <Content Include="Images\Machine4.bmp" />
+    <Content Include="Images\Switch.bmp" />
     <Content Include="ReportViewerWebForm.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />

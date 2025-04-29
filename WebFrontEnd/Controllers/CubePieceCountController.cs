@@ -76,6 +76,9 @@ namespace WebFrontEnd.Controllers
             var dataset1Dict2 = summary.average
                 .ToDictionary(d => d.GroupTimeStamp.ToString("HH:mm"), d => d.AveragePieceCount);
 
+            var activeDevices = summary.raw
+                .ToDictionary(d => d.GroupTimeStamp.ToString("HH:mm"), d => d.ActiveDevice);
+
 
             var labels = summary.total
                 .Select(d => d.GroupTimeStamp.ToString("HH:mm"))
@@ -109,7 +112,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.Dataset1 = JsonConvert.SerializeObject(dataset1Dict1);
             ViewBag.Dataset2 = JsonConvert.SerializeObject(dataset1Dict2);
             ViewBag.DateInitial = selectedDate.ToString("yyyy-MM-dd");
-
+            ViewBag.ActiveDevices = JsonConvert.SerializeObject(activeDevices);
 
             return View();
         }
@@ -134,7 +137,7 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeSummary", data));
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
             ReportParameter repGrandTotal = new ReportParameter("grandTotal", grandTotal.ToString());
-            ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString());
+            ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString("F2"));
             reportViewer.LocalReport.SetParameters(repDateTime);
             reportViewer.LocalReport.SetParameters(repGrandTotal);
             reportViewer.LocalReport.SetParameters(repAvg);

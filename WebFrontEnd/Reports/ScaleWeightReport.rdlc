@@ -291,7 +291,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>=Fields!AverageWeightPerHour.Value</Value>
-                                  <Style />
+                                  <Style>
+                                    <Format>0.00;(0.00)</Format>
+                                  </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
@@ -371,7 +373,7 @@
             </TablixRowHierarchy>
             <DataSetName>ScaleWeight</DataSetName>
             <Height>1.25292cm</Height>
-            <Width>20.06896cm</Width>
+            <Width>20.06894cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>

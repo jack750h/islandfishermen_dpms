@@ -47,16 +47,25 @@
         var dataset1Data = @Html.Raw(ViewBag.Dataset1);
         var dataset2Data = @Html.Raw(ViewBag.Dataset2);
         var dateInitial = '@ViewBag.DateInitial';
+        var activeDevices = @Html.Raw(ViewBag.ActiveDevices);
 
         var totalMin = @ViewBag.TotalMin;
         var totalMax = @ViewBag.TotalMax;
         var avgMin = @ViewBag.AvgMin;
         var avgMax = @ViewBag.AvgMax;
 
+        var activeDevicesArray = labels.map(function (label) {
+            return activeDevices[label] || 0;
+        });
+
+        console.log('Labels:', labels);
+        console.log('Active Devices:', activeDevices);
+        console.log('Active Devices Array:', activeDevicesArray);
+
 
         var ctx = document.getElementById('pieceCountChart').getContext('2d');
 
-        
+
 
         var mixedChart = new Chart(ctx, {
             type: 'bar',
@@ -107,18 +116,39 @@
                             text: 'Average Pieces'
                         },
                         ticks: {
-   
+
                             color: 'rgba(54, 162, 235, 1)'
                         },
                         grid: {
                             drawOnChartArea: false
-                        }
+                        },
+                        ticks: {
+                            color: 'rgba(54, 162, 235, 1)',
+
+                        },
                     }
                 },
                 plugins: {
                     legend: {
                         display: true
-                    }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            
+                            afterBody: function (context) {
+                                const index = context[0].dataIndex; // Get the index from the first tooltip item
+                                const label = context[0].label;     // Get the label from the first tooltip item
+
+                                console.log("Tooltip Index:", index);
+                                console.log("Tooltip Label:", label);
+
+                                if (activeDevices[label] !== undefined) {
+                                    return 'Active Devices: ' + activeDevices[label];
+                                }
+                                return 'Active Devices: 0'; // Default/fallback
+                            }
+                        }
+                    },
                 }
             }
         });
