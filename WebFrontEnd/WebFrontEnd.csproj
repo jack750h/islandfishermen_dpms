@@ -236,6 +236,7 @@
     <Compile Include="Controllers\PieceCountController.cs" />
     <Compile Include="Controllers\ScaleWeightController.cs" />
     <Compile Include="Controllers\StationController.cs" />
+    <Compile Include="Controllers\WeightsController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -273,6 +274,7 @@
     <Content Include="Views\Home\PlantMap.cshtml" />
     <Content Include="Views\Home\PlantMapDashboard.cshtml" />
     <Content Include="Views\Baader\Baader.cshtml" />
+    <Content Include="Views\Weights\Weights.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

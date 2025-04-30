@@ -56,12 +56,10 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        //public ActionResult FOs()
-        //{
-        //    if (Session["Username"] == null || (bool)Session["DPMSHomeRead"] == false)
-        //        return RedirectToAction("NoPermission", "Login");
-
-        //    return View(Tuple.Create(service.GetFOs(), service.GetFOs_Errors()));
-        //}
+        public ActionResult Weights()
+        {
+            Session["Redirect"] = "Weights";
+            return View();
+        }
     }
 }
