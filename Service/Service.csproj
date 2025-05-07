@@ -44,6 +44,7 @@
   <ItemGroup>
     <Compile Include="AlertService.cs" />
     <Compile Include="CubePieceCountService.cs" />
+    <Compile Include="LobsterPieceCountService.cs" />
     <Compile Include="LoginService.cs" />
     <Compile Include="PieceCountService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

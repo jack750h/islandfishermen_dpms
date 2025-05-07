@@ -1,0 +1,52 @@
+@{
+    ViewBag.Title = "Weights";
+}
+
+<head>
+    <meta http-equiv="refresh" content="60" />
+</head>
+
+<div class="card border-dark shadow-sm">
+    <div class="card-body">
+
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h5 class="card-title text-center">Weights</h5>
+        <br />
+
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card border-dark text-center shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fad fa-weight-hanging fa-2x mb-2" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
+                            <h5 class="card-title">Scale Weight</h5>
+                            @Html.ActionLink("Go", "ScaleWeight", "ScaleWeight", null, new { @class = "stretched-link", style = "font-size:0;" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-dark text-center shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fad fa-balance-scale fa-2x mb-2" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
+                            <h5 class="card-title">Check Weight</h5>
+                            @*@Html.ActionLink("Go", "PlantMapDashboard", "Home", null, new { @class = "stretched-link", style = "font-size:0;" })*@
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12">
+                    <div class="card border-dark text-center shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fad fa-box-open fa-2x mb-2" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
+                            <h5 class="card-title">Receiving Weight</h5>
+                            @*@Html.ActionLink("Go", "CubePieceCount", "CubePieceCount", null, new { @class = "stretched-link", style = "font-size:0;" })*@
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

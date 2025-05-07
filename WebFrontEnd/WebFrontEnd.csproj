@@ -232,6 +232,7 @@
     <Compile Include="Controllers\CubePieceCountController.cs" />
     <Compile Include="Controllers\DataController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LobsterPieceCountController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\PieceCountController.cs" />
     <Compile Include="Controllers\ScaleWeightController.cs" />
@@ -275,6 +276,7 @@
     <Content Include="Views\Home\PlantMapDashboard.cshtml" />
     <Content Include="Views\Baader\Baader.cshtml" />
     <Content Include="Views\Weights\Weights.cshtml" />
+    <Content Include="Views\LobsterPieceCount\LobsterPieceCount.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

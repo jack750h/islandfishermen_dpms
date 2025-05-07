@@ -1,0 +1,115 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Lobster Piece Count";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+
+        <div style="margin: 20px 0px; width: 100%; height: 500px; position: relative;">
+            <br />
+            <canvas id="lobsterPieceCountChart" style="width: 100% !important; height: 100% !important;"></canvas>
+        </div>
+        <br />
+
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10" style="margin-bottom: 10px">
+                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date", @id = "selectedDate" })
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="submit" class="btn btn-secondary btn-block btn-full-width" value="Search" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <p class="text-danger mt-1">@ViewBag.Msg</p>
+                </div>
+            </div>
+        }
+
+        @*<h2 class="text-center">Lobster Piece Count</h2>*@
+        <br />
+        <div class="reportViewContainer">
+            @*@Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })*@
+        </div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+        var labels = @Html.Raw(ViewBag.Labels);
+        var dataset1Data = @Html.Raw(ViewBag.Dataset1);
+        var dateInitial = '@ViewBag.DateInitial';
+     
+
+        var ctx = document.getElementById('lobsterPieceCountChart').getContext('2d');
+
+
+
+        var mixedChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Total Count',
+                        type: 'line',
+                        data: dataset1Data,
+                        yAxisID: 'yTotal',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        fill: false,
+                        tension: 0.4,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    yTotal: {
+                        type: 'linear',
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Total Pieces'
+                        },
+                        ticks: {
+
+                            color: 'rgba(255, 99, 132, 1)'
+                        }
+                    },
+
+                },
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+
+                }
+            }
+        });
+    });
+    function updateChart() {
+        // Get selected dates from your inputs (e.g., date pickers)
+        const startDate = document.getElementById("selectedDate").value;
+
+        fetch(`/CubePieceCount/PlotCubeCountGraph?date=${startDate}`)
+            .then(response => response.json())
+            .then(data => {
+                chart.data.labels = data.labels;
+                chart.data.datasets[0].data = data.values;
+                chart.update();
+            });
+    }
+
+    setInterval(updateChart, 300000);
+</script>
+
+
+

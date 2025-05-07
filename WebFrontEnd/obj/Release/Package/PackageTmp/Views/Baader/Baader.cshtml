@@ -1,0 +1,66 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Baader";
+}
+
+<div class="card border-dark shadow-sm">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h5 class="card-title text-center">Baader</h5>
+        <br />
+
+        <div class="container">
+            <div class="row g-4">
+                <!-- Image 1 -->
+                <div class="col-md-6">
+                    <div class="border-dar text-center shadow-sm">
+                        <img src="~/Images/Machine1.bmp" alt="Machine 1">
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="col-md-6">
+                    <div class="border-dar text-center shadow-sm">
+                        <img src="~/images/Machine2.bmp" alt="Machine 2">
+                    </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="col-md-6">
+                    <div class="border-dark text-center shadow-sm">
+                        <img src="~/images/Machine3.bmp" alt="Machine 3">
+
+                    </div>
+                </div>
+
+                <!-- Image 4 -->
+                <div class="col-md-6">
+                    <div class="border-dark text-center shadow-sm">
+                        <img src="~/images/Machine4.bmp" alt="Machine 4">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <br />
+        <div class="d-flex flex-column align-items-center">
+            <div>
+                <img src="~/Images/Switch.bmp">
+            </div>
+            <br />
+            <div class="mb-3">
+                <img src="~/Images/DateTime.bmp" alt="Date Time">
+            </div>
+        </div>
+        <br />
+    </div>
+</div>
+<script>
+    // Refresh the page every 20 seconds
+    setTimeout(function () {
+        console.log("refresh baader page");
+        location.reload();
+    }, 20000);
+</script>
