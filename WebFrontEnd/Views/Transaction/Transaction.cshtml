@@ -1,0 +1,69 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Reports";
+    var selectedDevice = ViewBag.SelectedDevice as string;
+    var selectedProduct = ViewBag.SelectedProduct as string;
+    var selectedSortField = ViewBag.SelectedSortField as string;
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <label for="date" class="form-label text-start d-block">Start Date:</label>
+                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                    </div>
+                    <br />
+                    <div class="col-md-6">
+                        <label for="date_1" class="form-label text-start d-block">End Date:</label>
+                        @Html.TextBox("date_1", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                    </div>
+                </div>
+
+
+                <!--<div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="device" class="form-label text-start d-block">Device:</label>-->
+                        @*@Html.DropDownList("deviceId", new SelectList(ViewBag.Devices, "Device_ID", "Description", selectedDevice), "All", new { @class = "form-select" })*@
+                    <!--</div>
+
+                    <div class="col-md-6">
+                        <label for="product" class="form-label text-start d-block">Product:</label>-->
+                        @*@Html.DropDownList("productId", new SelectList(ViewBag.Products, "ProductId", "Description", selectedProduct), "All", new { @class = "form-select" })*@
+
+                    <!--</div>-->
+
+                    @*<div class="col-md-4">
+                            <label for="sortField" class="form-label text-start d-block">Sort By:</label>
+                            @Html.DropDownList("sortField", new SelectList(ViewBag.SortFields, selectedSortField), "Select Field", new { @class = "form-select" })
+                        </div>*@
+                <!--</div>-->
+                <br />
+                <div class="row mb-2">
+                    <div class="col-12">
+                        <input type="submit" class="btn btn-secondary w-100" value="Search" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <p class="text-danger">@ViewBag.Msg</p>
+                    </div>
+                </div>
+            </div>
+
+        }
+
+        @*<h2 class="text-center">Production Report</h2>*@
+        <br />
+        <div class="reportViewContainer">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+</div>

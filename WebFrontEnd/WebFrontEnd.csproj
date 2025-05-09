@@ -229,14 +229,17 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AlertController.cs" />
     <Compile Include="Controllers\BaaderController.cs" />
+    <Compile Include="Controllers\CheckWeightController.cs" />
     <Compile Include="Controllers\CubePieceCountController.cs" />
     <Compile Include="Controllers\DataController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LobsterPieceCountController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\PieceCountController.cs" />
+    <Compile Include="Controllers\ReceivingWeightController.cs" />
     <Compile Include="Controllers\ScaleWeightController.cs" />
     <Compile Include="Controllers\StationController.cs" />
+    <Compile Include="Controllers\TransactionController.cs" />
     <Compile Include="Controllers\WeightsController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -277,6 +280,8 @@
     <Content Include="Views\Baader\Baader.cshtml" />
     <Content Include="Views\Weights\Weights.cshtml" />
     <Content Include="Views\LobsterPieceCount\LobsterPieceCount.cshtml" />
+    <Content Include="Views\CheckWeight\CheckWeight.cshtml" />
+    <Content Include="Views\Transaction\Transaction.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -287,6 +292,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="Views\ReceivingWeight\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj">
@@ -304,6 +310,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Reports\CubePieceCountReport.rdlc" />
+    <EmbeddedResource Include="Reports\ProductionReport.rdlc" />
     <EmbeddedResource Include="Reports\ScaleWeightReport.rdlc" />
   </ItemGroup>
   <PropertyGroup>

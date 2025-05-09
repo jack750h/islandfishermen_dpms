@@ -43,13 +43,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertService.cs" />
+    <Compile Include="CheckWeightService.cs" />
     <Compile Include="CubePieceCountService.cs" />
     <Compile Include="LobsterPieceCountService.cs" />
     <Compile Include="LoginService.cs" />
     <Compile Include="PieceCountService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReceivingWeightService.cs" />
     <Compile Include="ScaleWeightService.cs" />
     <Compile Include="StationService.cs" />
+    <Compile Include="TransactionService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj">
