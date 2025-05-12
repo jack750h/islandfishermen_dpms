@@ -23,7 +23,7 @@ namespace Repository
         {
             return new LobsterPieceCount
             {
-                IntervalTime = Convert.ToDateTime(row["interval_time"]),
+                IntervalTime = row["interval_time"] != DBNull.Value ? Convert.ToDateTime(row["interval_time"]) : DateTime.MinValue,
                 ButcheringSum = row["Butchering - Sum of CountRate"] != DBNull.Value ? Convert.ToInt16(row["Butchering - Sum of CountRate"]) : 0,
               
             };
