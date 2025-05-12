@@ -27,13 +27,13 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = TempData["Msg"].ToString();
 
 
-            LobtePieceCount(DateTime.Today);
+            LobsterPieceCount(DateTime.Today);
 
             return View();
         }
 
         [HttpPost]
-        public ActionResult LobtePieceCount(DateTime? date)
+        public ActionResult LobsterPieceCount(DateTime? date)
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
@@ -45,7 +45,6 @@ namespace WebFrontEnd.Controllers
             }
             if (date.Value > DateTime.Today)
             {
-                TempData["Msg"] = "The selected date cannot be in the future!";
                 TempData["Msg"] = "The selected date cannot be in the future!";
                 return RedirectToAction("CubePieceCount");
             }
