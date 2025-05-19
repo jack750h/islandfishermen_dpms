@@ -41,28 +41,28 @@ namespace WebFrontEnd.Controllers
             if (!date.HasValue)
             {
                 TempData["Msg"] = "A date must be selected!";
-                return RedirectToAction("CubePieceCount");
+                return RedirectToAction("LobsterPieceCount");
             }
             if (date.Value > DateTime.Today)
             {
                 TempData["Msg"] = "The selected date cannot be in the future!";
-                return RedirectToAction("CubePieceCount");
+                return RedirectToAction("LobsterPieceCount");
             }
 
             var selectedDate = date ?? DateTime.Now;
             var DataPoints = service.RetrieveLobsterPieceCount(selectedDate.ToString("yyyy-MM-dd"));
 
-            GetCubePieceCountGraphAndReport(selectedDate, DataPoints);
+            GetLobsterPieceCountGraphAndReport(selectedDate, DataPoints);
 
             return View();
         }
 
-        public ActionResult GetCubePieceCountGraphAndReport(DateTime? date, List<LobsterPieceCount> raw)
+        public ActionResult GetLobsterPieceCountGraphAndReport(DateTime? date, List<LobsterPieceCount> raw)
         {
             var selectedDate = date ?? DateTime.Now;
 
             //report view
-            //ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), raw);
+            ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), raw);
 
 
             //graph
@@ -114,7 +114,7 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        private ReportViewer GeneratePieceCountReport(string date, List<CubePieceCountSummary> data)
+        private ReportViewer GeneratePieceCountReport(string date, List<LobsterPieceCount> data)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -124,20 +124,19 @@ namespace WebFrontEnd.Controllers
             };
 
             int grandTotal = 0;
-            grandTotal = data.Sum(record => record.TotalPieceCount);
-            double avgTotal = 0.0;
-            avgTotal = data.Any() ? data.Average(record => record.AveragePieceCount) : 0.0;
+            grandTotal = data.Sum(record => record.ButcheringSum);
+            //double avgTotal = 0.0;
+            //avgTotal = data.Any() ? data.Average(record => record.AveragePieceCount) : 0.0;
 
 
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\CubePieceCountReport.rdlc";
-            //reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeSummary", service.GetCubePieceCountSummary(date)));
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeSummary", data));
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\LobsterPieceCountReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("LobsterCount", data));
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
             ReportParameter repGrandTotal = new ReportParameter("grandTotal", grandTotal.ToString());
-            ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString("F2"));
+            //ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString("F2"));
             reportViewer.LocalReport.SetParameters(repDateTime);
             reportViewer.LocalReport.SetParameters(repGrandTotal);
-            reportViewer.LocalReport.SetParameters(repAvg);
+            //reportViewer.LocalReport.SetParameters(repAvg);
 
             return reportViewer;
         }
