@@ -52,6 +52,7 @@
     <Compile Include="ReceivingWeightService.cs" />
     <Compile Include="ScaleWeightService.cs" />
     <Compile Include="StationService.cs" />
+    <Compile Include="TemperatureService.cs" />
     <Compile Include="TransactionService.cs" />
   </ItemGroup>
   <ItemGroup>

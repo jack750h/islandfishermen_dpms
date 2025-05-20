@@ -51,6 +51,7 @@
     <Compile Include="ReceivingWeightRepo.cs" />
     <Compile Include="ScaleWeightRepo.cs" />
     <Compile Include="StationRepo.cs" />
+    <Compile Include="TemperatureRepo.cs" />
     <Compile Include="TransactionsRepo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,50 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Temperature Report";
+    var stationId = ViewBag.StationID ?? 0;
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink(
+             "Back",
+             "EditStation",
+             "Station",
+             new { stationID = stationId },
+             new { @class = "btn btn-secondary mb-3", @style = "display:block;" }
+         )
+
+
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10" style="margin-bottom: 10px">
+                        @Html.TextBox("start_date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                    </div>
+
+                    <br />
+
+                    <div class="col-md-10" style="margin-bottom: 10px">
+                        @Html.TextBox("end_date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="submit" class="btn btn-secondary btn-block btn-full-width" value="Search" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <p class="text-danger mt-1">@ViewBag.Msg</p>
+                </div>
+            </div>
+        }
+
+        <h2 class="text-center">Station Temperature Report</h2>
+        <br />
+        <div class="reportViewContainer">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+</div>

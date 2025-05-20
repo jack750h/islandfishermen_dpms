@@ -52,6 +52,7 @@
     <Compile Include="Entities\ReceivingWeight.cs" />
     <Compile Include="Entities\ScaleWeight.cs" />
     <Compile Include="Entities\Station.cs" />
+    <Compile Include="Entities\Temperature.cs" />
     <Compile Include="Entities\Transactions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
