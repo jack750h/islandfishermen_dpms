@@ -17,20 +17,20 @@
         <CommandText>/* Local Query */</CommandText>
       </Query>
       <Fields>
-        <Field Name="IntervalTime">
-          <DataField>IntervalTime</DataField>
-          <rd:TypeName>System.DateTime</rd:TypeName>
+        <Field Name="Station">
+          <DataField>Station</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
-        <Field Name="ButcheringSum">
-          <DataField>ButcheringSum</DataField>
+        <Field Name="TotalCount">
+          <DataField>TotalCount</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>Service</rd:DataSetName>
         <rd:TableName>LobsterPieceCountService</rd:TableName>
-        <rd:ObjectDataSourceSelectMethod>RetrieveLobsterPieceCount</rd:ObjectDataSourceSelectMethod>
-        <rd:ObjectDataSourceSelectMethodSignature>System.Collections.Generic.List`1[Model.LobsterPieceCount] RetrieveLobsterPieceCount(System.String)</rd:ObjectDataSourceSelectMethodSignature>
+        <rd:ObjectDataSourceSelectMethod>GetLobsterStationCount</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceSelectMethodSignature>System.Collections.Generic.List`1[Model.LobsterStationPieceCount] GetLobsterStationCount(System.String)</rd:ObjectDataSourceSelectMethodSignature>
         <rd:ObjectDataSourceType>Service.LobsterPieceCountService, Service, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
       </rd:DataSetInfo>
     </DataSet>
@@ -62,7 +62,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Time</Value>
+                                  <Value>Station</Value>
                                   <Style>
                                     <FontSize>12pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -132,14 +132,14 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="IntervalTime">
+                        <Textbox Name="Station">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!IntervalTime.Value</Value>
+                                  <Value>=Fields!Station.Value</Value>
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -148,7 +148,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>IntervalTime</rd:DefaultName>
+                          <rd:DefaultName>Station</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -165,14 +165,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ButcheringSum">
+                        <Textbox Name="TotalCount">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ButcheringSum.Value</Value>
+                                  <Value>=Fields!TotalCount.Value</Value>
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -181,7 +181,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>ButcheringSum</rd:DefaultName>
+                          <rd:DefaultName>TotalCount</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>

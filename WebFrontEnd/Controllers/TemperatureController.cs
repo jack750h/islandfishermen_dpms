@@ -13,6 +13,7 @@ using System.Diagnostics;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using System.Web.Http.Results;
 
 namespace WebFrontEnd.Controllers
 {
@@ -81,6 +82,55 @@ namespace WebFrontEnd.Controllers
 
             return reportViewer;
         }
+
+        #region Downing
+
+        public ActionResult DowningTemperature()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            if (TempData["Msg"] != null)
+                if (TempData["Msg"].ToString() != string.Empty)
+                    ViewBag.Msg = TempData["Msg"].ToString();
+
+            ViewBag.Gauges = service.GetStationTemperatures();
+
+
+            return View();
+        }
+
+        [HttpGet]
+        public JsonResult GetTemperatureHistoryByPort(int port)
+        {
+            try
+            {
+                var DataPoints = service.GetTemperatureByPort(DateTime.Now.ToString("yyyy-MM-dd"), port);
+
+                var dataset1Dict = DataPoints
+                    .ToDictionary(d => d.RecDateTime.ToString("HH:mm"), d => d.Reading);
+
+
+                var labels = DataPoints
+                    .Select(d => d.RecDateTime.ToString("HH:mm"))
+                    .OrderBy(x => x)
+                    .ToList();
+
+                var data = new
+                {
+                    timestamps = labels,
+                    readings = dataset1Dict,
+                    port = port
+                };
+                return Json(data, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        #endregion Downing
 
     }
 }

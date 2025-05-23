@@ -168,6 +168,7 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\dragscrollable.js" />
+    <Content Include="Scripts\gauge.js" />
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
@@ -284,6 +285,7 @@
     <Content Include="Views\CheckWeight\CheckWeight.cshtml" />
     <Content Include="Views\Transaction\Transaction.cshtml" />
     <Content Include="Views\Temperature\Temperature.cshtml" />
+    <Content Include="Views\Temperature\DowningTemperature.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

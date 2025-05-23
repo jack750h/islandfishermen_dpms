@@ -29,6 +29,16 @@ namespace Repository
             };
         }
 
+        private static LobsterStationPieceCount SerializedLobsterStationCountData(DataRow row)
+        {
+            return new LobsterStationPieceCount
+            {
+                Station = row["Station"] != DBNull.Value ? Convert.ToInt16(row["Station"]) : 0,
+                TotalCount = row["Count"] != DBNull.Value ? Convert.ToInt16(row["Count"]) : 0,
+
+            };
+        }
+
         public List<LobsterPieceCount> GetLobsterGraphCount(string date)
         {
 
@@ -45,6 +55,28 @@ namespace Repository
             foreach (DataRow row in dt.Rows)
             {
                 results.Add(SerializedLobsterCountData(row));
+            }
+
+
+            return results;
+        }
+
+        public List<LobsterStationPieceCount> GetLobsterStationCount(string date)
+        {
+
+            List<LobsterStationPieceCount> results = new List<LobsterStationPieceCount>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@TransDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+
+            DataTable dt = db.GetData("spGetBatchCountByStation", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedLobsterStationCountData(row));
             }
 
 

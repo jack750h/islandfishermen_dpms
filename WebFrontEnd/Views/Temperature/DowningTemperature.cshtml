@@ -1,0 +1,160 @@
+@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Downing Temperature";
+
+}
+
+<style>
+    .gauge-grid {
+        display: flex;
+        justify-content: space-around; 
+        align-items: center;
+        gap: 24px;
+        flex-wrap: nowrap;
+    }
+
+    .gauge-card {
+        text-align: center;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        text-align: center;
+    }
+
+    .gauge-title {
+        margin-bottom: 0.5rem;
+        font-weight: normal;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .gauge-card:hover {
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+</style>
+
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <div class="container">
+            <div>
+                <p class="gauge-title">Downing Temperatures</p>
+            </div>
+            <br />
+            <div class="row">
+
+                <div id="gaugeContainer" class="gauge-grid">
+                    @foreach (var g in ViewBag.Gauges)
+                    {
+                        <div class="gauge-card">
+                            <div class="gauge-title">@g.EnglishName</div>
+                            <canvas id="@g.StationID" width="150" height="150"></canvas>
+                        </div>
+                    }
+                </div>
+
+            </div>
+            <br />
+            <div class="row">
+                <div style="text-align: center">
+                    <p class="gauge-title" id="graph-temp-title">Downing</p>
+                    <p class="gauge-title">Last 24 Hours</p>
+                </div>
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="row">
+                <p class="text-danger mt-1">@ViewBag.Msg</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+      document.addEventListener("DOMContentLoaded", function () {
+          const gauges = [
+          @foreach (var g in ViewBag.Gauges)
+          {
+              @: { id: "@g.StationID", value: @g.Reading, optimalHigh: @g.OptimalHigh, optimalLow: @g.OptimalLow, warningHigh: @g.WarningHigh, warningLow: @g.WarningLow, port: @g.Port, title: "@g.EnglishName" },
+          }
+        ];
+
+        gauges.forEach(g => {
+          createGauge(g.id, g.value, {
+              OptimalHigh: g.optimalHigh,
+              OptimalLow: g.optimalLow,
+              WarningHigh: g.warningHigh,
+              WarningLow: g.warningLow
+          });
+          const canvas = document.getElementById(g.id);
+          canvas.addEventListener('click', () => {
+              fetchLineChartData(g.title, g.port);
+          });
+        });
+
+          if (gauges.length > 0) {
+              document.getElementById(gauges[0].id).click();
+          }
+
+      });
+
+    function fetchLineChartData(title, port) {
+        const url = '@Url.Content("~/Temperature/GetTemperatureHistoryByPort")';
+        fetch(`${url}?port=${port}`)
+            .then(response => response.json())
+            .then(data => {
+                updateLineChart(title, data.timestamps, data.readings, port);
+            })
+            .catch(error => {
+                console.error('Error fetching line chart data:', error);
+            });
+    }
+
+    let lineChart;
+
+    function updateLineChart(title, labels, values, port) {
+        $('#graph-temp-title').text(title);
+        const ctx = document.getElementById('lineChart').getContext('2d');
+        if (lineChart) lineChart.destroy();
+
+        lineChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: `Temperature History - Port ${port}`,
+                    data: values,
+                    borderColor: '#2196f3',
+                    backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                    tension: 0.3,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    tooltip: { enabled: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: { display: true, text: 'Temperature in °C' }
+                    },
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Time' },
+                    }
+                }
+            }
+        });
+    }
+
+
+</script>

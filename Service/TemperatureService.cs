@@ -25,5 +25,15 @@ namespace Service
         {
             return repo.GetTemperatures(startDate, endDate);
         }
+
+        public List<GaugeTemperatures> GetStationTemperatures()
+        {
+            return repo.GetStationTemperatures();
+        }
+
+        public List<Temperature> GetTemperatureByPort(string date, int port)
+        {
+            return repo.GetTemperatureByPort(date, port);
+        }
     }
 }

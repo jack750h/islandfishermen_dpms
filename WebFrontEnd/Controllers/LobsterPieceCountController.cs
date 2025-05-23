@@ -51,18 +51,19 @@ namespace WebFrontEnd.Controllers
 
             var selectedDate = date ?? DateTime.Now;
             var DataPoints = service.RetrieveLobsterPieceCount(selectedDate.ToString("yyyy-MM-dd"));
+            var StationCount = service.GetLobsterStationCount(selectedDate.ToString("yyyy-MM-dd"));
 
-            GetLobsterPieceCountGraphAndReport(selectedDate, DataPoints);
+            GetLobsterPieceCountGraphAndReport(selectedDate, DataPoints, StationCount);
 
             return View();
         }
 
-        public ActionResult GetLobsterPieceCountGraphAndReport(DateTime? date, List<LobsterPieceCount> raw)
+        public ActionResult GetLobsterPieceCountGraphAndReport(DateTime? date, List<LobsterPieceCount> raw, List<LobsterStationPieceCount> stationCount)
         {
             var selectedDate = date ?? DateTime.Now;
 
             //report view
-            ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), raw);
+            ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), stationCount);
 
 
             //graph
@@ -114,7 +115,7 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        private ReportViewer GeneratePieceCountReport(string date, List<LobsterPieceCount> data)
+        private ReportViewer GeneratePieceCountReport(string date, List<LobsterStationPieceCount> data)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -124,7 +125,7 @@ namespace WebFrontEnd.Controllers
             };
 
             int grandTotal = 0;
-            grandTotal = data.Sum(record => record.ButcheringSum);
+            grandTotal = data.Sum(record => record.TotalCount);
             //double avgTotal = 0.0;
             //avgTotal = data.Any() ? data.Average(record => record.AveragePieceCount) : 0.0;
 

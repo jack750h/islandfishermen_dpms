@@ -53,18 +53,18 @@ namespace WebFrontEnd.Controllers
         public ActionResult DrawCheckWeightGraph(DateTime? date, List<CheckWeight> summary)
         {
             var selectedDate = date ?? DateTime.Now;
-            
-            var dataset1Dict1 = summary
-                .ToDictionary(d => d.RecDateTime.ToString("HH:mm"), d => d.TotalNet);
 
-           
-            var labels = summary
-                .Select(d => d.RecDateTime.ToString("HH:mm"))
+            var dataset1Dict1 = summary
+                .GroupBy(d => d.RecDateTime.ToString("HH:mm"))
+                .ToDictionary(
+                    g => g.Key,
+                    g => Math.Round(g.Average(d => d.TotalNet), 3) // average per minute
+                );
+
+            var labels = dataset1Dict1.Keys
                 .OrderBy(x => x)
                 .ToList();
 
-
-            // Pass data as ViewBag to the view
             ViewBag.Labels = JsonConvert.SerializeObject(labels);
             ViewBag.Dataset1 = JsonConvert.SerializeObject(dataset1Dict1);
             ViewBag.DateInitial = selectedDate.ToString("yyyy-MM-dd");

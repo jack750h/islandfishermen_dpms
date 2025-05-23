@@ -19,4 +19,15 @@ namespace Model
         public int ButcheringSum { get; set; }
 
     }
+
+    public class LobsterStationPieceCount
+    {
+        [Display(Name = "Station")]
+        public int Station { get; set; }
+
+
+        [Display(Name = "Total Count")]
+        public int TotalCount { get; set; }
+
+    }
 }

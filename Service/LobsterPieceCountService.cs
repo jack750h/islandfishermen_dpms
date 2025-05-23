@@ -32,5 +32,10 @@ namespace Service
 
             return chartObject;
         }
+
+        public List<LobsterStationPieceCount> GetLobsterStationCount(string date)
+        {
+            return cube_repo.GetLobsterStationCount(date);
+        }
     }
 }
