@@ -83,7 +83,9 @@
           {
               @: { id: "@g.StationID", value: @g.Reading, optimalHigh: @g.OptimalHigh, optimalLow: @g.OptimalLow, warningHigh: @g.WarningHigh, warningLow: @g.WarningLow, port: @g.Port, title: "@g.EnglishName" },
           }
-        ];
+          ];
+
+          console.log("gaues: " + gauges);
 
         gauges.forEach(g => {
           createGauge(g.id, g.value, {
