@@ -29,5 +29,9 @@ namespace Model
         [Display(Name = "Total Count")]
         public int TotalCount { get; set; }
 
+
+        [Display(Name = "Transaction Date")]
+        public DateTime TransDateTime { get; set; }
+
     }
 }

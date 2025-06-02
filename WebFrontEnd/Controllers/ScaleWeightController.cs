@@ -58,21 +58,14 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
             List<ScaleWeightHourlyData> list = summary.HourlySummaries;
-            double grandTotal = 0;
-            grandTotal = summary.GrandTotal.GrandTotalNetWeight;
-            double avgTotal = 0.0;
-            avgTotal = summary.GrandTotal.GrandAverageNetWeight;
+
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ScaleWeightReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ScaleWeight", service.GetScaleWeightListData()));
 
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter repGrandTotal = new ReportParameter("grandTotal", grandTotal.ToString());
-            ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString());
 
             reportViewer.LocalReport.SetParameters(repDateTime);
-            reportViewer.LocalReport.SetParameters(repGrandTotal);
-            reportViewer.LocalReport.SetParameters(repAvg);
 
             return reportViewer;
         }
@@ -103,6 +96,15 @@ namespace WebFrontEnd.Controllers
         {
             var selectedDate = date ?? DateTime.Now;
             ViewBag.ReportViewer = GenerateScaleWeightReport(selectedDate.ToString("yyyy-MM-dd"), summary);
+
+            //Total and Average
+            double grandTotal = 0;
+            grandTotal = summary.GrandTotal.GrandTotalNetWeight;
+            double avgTotal = 0.0;
+            avgTotal = summary.GrandTotal.GrandAverageNetWeight;
+
+                        ViewBag.GrandTotal = grandTotal;
+            ViewBag.Average = avgTotal.ToString("F2");
 
             var dataset1Dict1 = summary.HourlySummaries
                 .ToDictionary(d => d.HourStart.ToString("HH:mm"), d => d.TotalWeightPerHour);

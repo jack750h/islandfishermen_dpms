@@ -29,6 +29,10 @@ namespace WebFrontEnd.Controllers
                 if (TempData["Msg"].ToString() != string.Empty)
                     ViewBag.Msg = TempData["Msg"].ToString();
 
+            //Transaction Total
+            decimal totalNet = service.GetTotalNet(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"));
+            ViewBag.GrandTotal = totalNet;
+
             ViewBag.ReportViewer = GenerateProductionReport(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"));
 
 
@@ -47,7 +51,9 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("ProductionReport");
             }
 
-            
+            //Transaction Total
+            decimal totalNet = service.GetTotalNet(date.Value.ToString("yyyy-MM-dd"), date_1.Value.ToString("yyyy-MM-dd"));
+            ViewBag.GrandTotal = totalNet;
             ViewBag.ReportViewer = GenerateProductionReport(date.Value.ToString("yyyy-MM-dd"), date_1.Value.ToString("yyyy-MM-dd"));
      
 
@@ -69,11 +75,9 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("Transactions", service.GetReportTransactions(startDate, endDate)));
             ReportParameter repStartDateTime = new ReportParameter("repStartDate", Convert.ToDateTime(startDate).ToString("dddd, MMMM dd, yyyy"));
             ReportParameter repEndDateTime = new ReportParameter("repEndDate", Convert.ToDateTime(endDate).ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter repGrandTotal = new ReportParameter("repGrandTotal", totalNet.ToString());
             reportViewer.LocalReport.SetParameters(repStartDateTime);
             reportViewer.LocalReport.SetParameters(repEndDateTime);
-            reportViewer.LocalReport.SetParameters(repGrandTotal);
-
+            
             return reportViewer;
         }
 

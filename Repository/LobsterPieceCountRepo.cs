@@ -34,8 +34,8 @@ namespace Repository
             return new LobsterStationPieceCount
             {
                 Station = row["Station"] != DBNull.Value ? Convert.ToInt16(row["Station"]) : 0,
-                TotalCount = row["Count"] != DBNull.Value ? Convert.ToInt16(row["Count"]) : 0,
-
+                TotalCount = row["BatchCount"] != DBNull.Value ? Convert.ToInt16(row["BatchCount"]) : 0,
+                TransDateTime = row["TransDateTime"] != DBNull.Value ? Convert.ToDateTime(row["TransDateTime"]) : DateTime.MinValue,
             };
         }
 

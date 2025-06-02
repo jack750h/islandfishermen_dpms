@@ -106,6 +106,15 @@ namespace WebFrontEnd.Controllers
             ViewBag.AvgMin = avgMin;
             ViewBag.AvgMax = avgMax;
 
+            //Total and Average
+            int grandTotal = 0;
+            grandTotal = summary.raw.Sum(record => record.TotalPieceCount);
+            double avgTotal = 0.0;
+            avgTotal = summary.raw.Any() ? summary.raw.Average(record => record.AveragePieceCount) : 0.0;
+
+            ViewBag.GrandTotal = grandTotal;
+            ViewBag.Average = avgTotal.ToString("F2");
+
 
             // Pass data as ViewBag to the view
             ViewBag.Labels = JsonConvert.SerializeObject(labels);
@@ -126,21 +135,11 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
 
-            int grandTotal = 0;
-            grandTotal = data.Sum(record => record.TotalPieceCount);
-            double avgTotal = 0.0;
-            avgTotal = data.Any() ? data.Average(record => record.AveragePieceCount) : 0.0;
-
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\CubePieceCountReport.rdlc";
-            //reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeSummary", service.GetCubePieceCountSummary(date)));
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeSummary", data));
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter repGrandTotal = new ReportParameter("grandTotal", grandTotal.ToString());
-            ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString("F2"));
             reportViewer.LocalReport.SetParameters(repDateTime);
-            reportViewer.LocalReport.SetParameters(repGrandTotal);
-            reportViewer.LocalReport.SetParameters(repAvg);
 
             return reportViewer;
         }

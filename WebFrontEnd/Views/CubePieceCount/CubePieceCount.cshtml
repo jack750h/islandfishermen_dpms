@@ -8,12 +8,21 @@
     <div class="card-body">
         @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
 
+        <div class="total_container">
+            <p>
+                Grand Total: @ViewBag.GrandTotal
+            </p>
+            <p>
+                Average per hour: @ViewBag.Average
+            </p>
+        </div>
+
         <div style="margin: 20px 0px; width: 100%; height: 500px; position: relative;">
             <br />
             <canvas id="pieceCountChart" style="width: 100% !important; height: 100% !important;"></canvas>
         </div>
         <br />
-        
+
         @using (Html.BeginForm())
         {
             <div class="container">

@@ -8,10 +8,32 @@
     <div class="card-body">
         @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
 
-        <div style="margin: 20px 0px; width: 100%; height: 500px; position: relative;">
+
+        <div class="total_container">
+            <p>
+                Grand Total: @ViewBag.GrandTotal
+            </p>
+        </div>
+
+        @*<div style="margin: 20px 0px; width: 100%; height: 500px; position: relative;">
             <br />
             <canvas id="lobsterPieceCountChart" style="width: 100% !important; height: 100% !important;"></canvas>
+        </div>*@
+
+
+        <div style="display: flex; gap: 20px; width: 100%; height: 500px; margin: 20px 0;">
+            <!-- Lobster Piece Count Graph -->
+            <div style="flex: 2; position: relative;">
+                <canvas id="lobsterPieceCountChart" style="width: 100% !important; height: 100% !important;"></canvas>
+            </div>
+
+            <!-- Cumulative Count Rate Graph -->
+            <div style="flex: 1; position: relative;">
+                <canvas id="lobsterCumulativeChart" style="width: 100% !important; height: 100% !important;"></canvas>
+            </div>
         </div>
+
+
         <br />
 
         @using (Html.BeginForm())
@@ -46,10 +68,13 @@
         var labels = @Html.Raw(ViewBag.Labels);
         var dataset1Data = @Html.Raw(ViewBag.Dataset1);
         var dateInitial = '@ViewBag.DateInitial';
-     
+
+        var cumulativeLabels = @Html.Raw(ViewBag.CumulativeLabels);
+        var cumulativeDataSet = @Html.Raw(ViewBag.CumulativeData);
+        var cumulativeDataCount = @Html.Raw(ViewBag.CumulativeTotalCount);
 
         var ctx = document.getElementById('lobsterPieceCountChart').getContext('2d');
-
+        var countGraph = document.getElementById('lobsterCumulativeChart').getContext('2d');
 
 
         var mixedChart = new Chart(ctx, {
@@ -94,6 +119,45 @@
                 }
             }
         });
+
+        //Cumulative graph
+        new Chart(countGraph, {
+            type: 'line',
+            data: {
+                labels: cumulativeLabels,
+                datasets: [{
+                    label: 'Cumulative of CountRate',
+                    data: cumulativeDataSet,
+                    borderColor: 'green',
+                    backgroundColor: 'rgba(0, 128, 0, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: false,
+                            text: 'Time'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Cumulative Count'
+                        },
+                        ticks: {
+                            stepSize: 5000
+                        }
+                    }
+                }
+            }
+        });
+
     });
     function updateChart() {
         // Get selected dates from your inputs (e.g., date pickers)

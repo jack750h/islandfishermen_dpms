@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using System.Diagnostics;
+using System.Globalization;
 
 namespace WebFrontEnd.Controllers
 {
@@ -65,17 +66,15 @@ namespace WebFrontEnd.Controllers
             //report view
             ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), stationCount);
 
+            int grandTotal = 0;
+            grandTotal = raw.Sum(record => record.ButcheringSum);
+
+            ViewBag.GrandTotal = grandTotal;
 
             //graph
 
             var dataset1Dict1 = raw
                 .ToDictionary(d => d.IntervalTime.ToString("HH:mm"), d => d.ButcheringSum);
-
-            //var dataset1Dict2 = summary.average
-            //    .ToDictionary(d => d.GroupTimeStamp.ToString("HH:mm"), d => d.AveragePieceCount);
-
-            //var activeDevices = summary.raw
-            //    .ToDictionary(d => d.GroupTimeStamp.ToString("HH:mm"), d => d.ActiveDevice);
 
 
             var labels = raw
@@ -83,34 +82,39 @@ namespace WebFrontEnd.Controllers
                 .OrderBy(x => x)
                 .ToList();
 
-            //int totalMin = 0, totalMax = 0;
-            //double avgMin = 0, avgMax = 0;
+            //Cumulative Graph
+            var cumulativeFiltered = stationCount.Where(x => x.TotalCount > 0).OrderBy(x => x.TransDateTime).ToList();
+            int totalCount = cumulativeFiltered.Sum(x => x.TotalCount);
 
-            //if (summary.total.Any())
-            //{
-            //    totalMin = summary.total.Min(x => x.TotalPieceCount);
-            //    totalMax = summary.total.Max(x => x.TotalPieceCount);
-            //}
+            //First and last timestamps
+            DateTime startTime = stationCount.First().TransDateTime;
+            DateTime endTime = stationCount.Last().TransDateTime;
 
-            //if (summary.average.Any())
-            //{
-            //    avgMin = summary.average.Min(x => x.AveragePieceCount);
-            //    avgMax = summary.average.Max(x => x.AveragePieceCount);
-            //}
+            // Generate hourly labels (X-axis)
+            List<string> xLabels = new List<string>();
+            for (var dt = startTime; dt <= endTime; dt = dt.AddHours(1))
+            {
+                xLabels.Add(dt.ToString("HH:mm", CultureInfo.InvariantCulture));
+            }
 
-
-            //ViewBag.TotalMin = totalMin;
-            //ViewBag.TotalMax = totalMax;
-            //ViewBag.AvgMin = avgMin;
-            //ViewBag.AvgMax = avgMax;
+            // Cumulative Y data
+            List<int> yLabels = new List<int>();
+            int sum = 0;
+            foreach (var item in cumulativeFiltered)
+            {
+                sum += item.TotalCount;
+                yLabels.Add(sum);
+            }
 
 
             // Pass data as ViewBag to the view
             ViewBag.Labels = JsonConvert.SerializeObject(labels);
             ViewBag.Dataset1 = JsonConvert.SerializeObject(dataset1Dict1);
-            //ViewBag.Dataset2 = JsonConvert.SerializeObject(dataset1Dict2);
             ViewBag.DateInitial = selectedDate.ToString("yyyy-MM-dd");
-            //ViewBag.ActiveDevices = JsonConvert.SerializeObject(activeDevices);
+
+            ViewBag.CumulativeLabels = JsonConvert.SerializeObject(labels);
+            ViewBag.CumulativeData = JsonConvert.SerializeObject(yLabels);
+            ViewBag.CumulativeTotalCount = JsonConvert.SerializeObject(totalCount);
 
             return View();
         }
@@ -124,20 +128,10 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
 
-            int grandTotal = 0;
-            grandTotal = data.Sum(record => record.TotalCount);
-            //double avgTotal = 0.0;
-            //avgTotal = data.Any() ? data.Average(record => record.AveragePieceCount) : 0.0;
-
-
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\LobsterPieceCountReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("LobsterCount", data));
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter repGrandTotal = new ReportParameter("grandTotal", grandTotal.ToString());
-            //ReportParameter repAvg = new ReportParameter("avgPerHour", avgTotal.ToString("F2"));
             reportViewer.LocalReport.SetParameters(repDateTime);
-            reportViewer.LocalReport.SetParameters(repGrandTotal);
-            //reportViewer.LocalReport.SetParameters(repAvg);
 
             return reportViewer;
         }
