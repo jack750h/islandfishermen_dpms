@@ -51,6 +51,26 @@ namespace Repository
 
             return results;
         }
+        
+        public List<ScaleWeightByEmpl> GetScaleWeightDataByEmpl(string date)
+        {
+
+            List<ScaleWeightByEmpl> results = new List<ScaleWeightByEmpl>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@Date", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+            DataTable dt = db.GetData("GetScaleWeightDataByEmpl", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedScaleWeightByEmpl(row));
+            }
+
+            return results;
+        }
 
         public List<ScaleWeightBonus> GetScaleWeightBonusList(string date)
         {
@@ -87,7 +107,18 @@ namespace Repository
             };
         }
 
-
+        private static ScaleWeightByEmpl SerializedScaleWeightByEmpl(DataRow row)
+        {
+            return new ScaleWeightByEmpl
+            {
+                Employee = row["Employee"] != DBNull.Value ? Convert.ToInt16(row["Employee"]) : 0,
+                EmplName = row["EmplName"].ToString(),
+                DeviceNo = row["DeviceNo"] != DBNull.Value ? Convert.ToInt16(row["DeviceNo"]) : 0,
+                ProductID = row["Product"] != DBNull.Value ? Convert.ToInt16(row["Product"]) : 0,
+                ProdName = row["ProdName"].ToString(),
+                TotalWeight = row["TotalWeight"] != DBNull.Value ? Convert.ToDouble(row["TotalWeight"]) : 0.0
+            };
+        }
 
         public ScaleWeightSummary GetScaleWeightSummary(string date)
         {

@@ -41,6 +41,11 @@ namespace Service
             return repo.hourly_summaries;
         }
 
+        
+        public List<ScaleWeightByEmpl> GetScaleWeightDataByEmpl(string date)
+        {
+            return repo.GetScaleWeightDataByEmpl(date);
+        }
 
     }
 }

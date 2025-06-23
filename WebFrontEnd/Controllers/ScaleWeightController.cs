@@ -62,10 +62,12 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ScaleWeightReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ScaleWeight", service.GetScaleWeightListData()));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ScaleWeightByEmpl", service.GetScaleWeightDataByEmpl(date)));
 
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
 
             reportViewer.LocalReport.SetParameters(repDateTime);
+            
 
             return reportViewer;
         }

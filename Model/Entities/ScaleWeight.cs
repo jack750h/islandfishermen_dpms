@@ -110,6 +110,26 @@ namespace Model
         public DateTime SelectedDate { get; set; }
     }
 
+    public class ScaleWeightByEmpl
+    {
+        [Display(Name = "Employee")]
+        public int Employee { get; set; }
 
+        [Display(Name = "Employee Name")]
+        public string EmplName { get; set; }
+
+        [Display(Name = "Device ID")]
+        public int DeviceNo { get; set; }
+
+        [Display(Name = "Product ID")]
+        public int ProductID { get; set; }
+
+        [Display(Name = "Product Name")]
+        public string ProdName { get; set; }
+
+        [Display(Name = "Total Weight")]
+        public double TotalWeight { get; set; }
+
+    }
 }
 
