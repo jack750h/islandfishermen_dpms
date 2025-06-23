@@ -418,6 +418,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>ScaleWeight</DataSetName>
+            <Top>1.55278cm</Top>
             <Height>1.25292cm</Height>
             <Width>20.06894cm</Width>
             <Style>
@@ -862,7 +863,8 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>ScaleWeightByEmpl</DataSetName>
-            <Top>1.75454cm</Top>
+            <Top>0.17639cm</Top>
+            <Left>0.10583cm</Left>
             <Height>1.2cm</Height>
             <Width>20.22769cm</Width>
             <ZIndex>1</ZIndex>
@@ -881,7 +883,7 @@
           <BackgroundColor>White</BackgroundColor>
         </Style>
       </Body>
-      <Width>7.96366in</Width>
+      <Width>8.00533in</Width>
       <Page>
         <PageHeader>
           <Height>1.36437cm</Height>
@@ -916,6 +918,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
               <Top>0.16475cm</Top>
+              <Left>0.10583cm</Left>
               <Height>0.96449cm</Height>
               <Width>20.16187cm</Width>
               <Style>
