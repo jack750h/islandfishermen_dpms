@@ -3,14 +3,15 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>C:\Users\JacquesBouchard\Desktop\IFCoop</_PublishTargetUrl>
-    <History>True|2025-04-23T22:00:29.0198760Z||;True|2025-04-04T09:22:47.9875941-03:00||;</History>
+    <History>True|2025-06-23T18:36:39.6616823Z||;True|2025-04-23T19:00:29.0198760-03:00||;True|2025-04-04T09:22:47.9875941-03:00||;</History>
+    <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/DAL.dll">
-      <publishTime>04/23/2025 19:00:25</publishTime>
+      <publishTime>06/23/2025 15:36:37</publishTime>
     </File>
     <File Include="bin/DAL.pdb">
-      <publishTime>04/23/2025 19:00:25</publishTime>
+      <publishTime>06/23/2025 15:36:37</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.Common.resources.dll">
       <publishTime>03/06/2025 08:48:05</publishTime>
@@ -181,10 +182,10 @@
       <publishTime>03/06/2025 08:48:07</publishTime>
     </File>
     <File Include="bin/Model.dll">
-      <publishTime>04/23/2025 19:00:25</publishTime>
+      <publishTime>06/23/2025 15:36:37</publishTime>
     </File>
     <File Include="bin/Model.pdb">
-      <publishTime>04/23/2025 19:00:25</publishTime>
+      <publishTime>06/23/2025 15:36:37</publishTime>
     </File>
     <File Include="bin/Newtonsoft.Json.Bson.dll">
       <publishTime>03/06/2025 08:48:08</publishTime>
@@ -223,10 +224,10 @@
       <publishTime>03/06/2025 08:48:09</publishTime>
     </File>
     <File Include="bin/Repository.dll">
-      <publishTime>04/23/2025 19:00:26</publishTime>
+      <publishTime>06/23/2025 15:36:38</publishTime>
     </File>
     <File Include="bin/Repository.pdb">
-      <publishTime>04/23/2025 19:00:26</publishTime>
+      <publishTime>06/23/2025 15:36:38</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
       <publishTime>03/06/2025 08:48:03</publishTime>
@@ -343,10 +344,10 @@
       <publishTime>03/06/2025 08:48:07</publishTime>
     </File>
     <File Include="bin/Service.dll">
-      <publishTime>04/23/2025 19:00:26</publishTime>
+      <publishTime>06/23/2025 15:36:38</publishTime>
     </File>
     <File Include="bin/Service.pdb">
-      <publishTime>04/23/2025 19:00:26</publishTime>
+      <publishTime>06/23/2025 15:36:38</publishTime>
     </File>
     <File Include="bin/stdole.dll">
       <publishTime>03/18/2010 23:21:56</publishTime>
@@ -400,10 +401,10 @@
       <publishTime>04/04/2025 09:22:45</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.dll">
-      <publishTime>04/23/2025 19:00:26</publishTime>
+      <publishTime>06/23/2025 15:36:38</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.pdb">
-      <publishTime>04/23/2025 19:00:26</publishTime>
+      <publishTime>06/23/2025 15:36:38</publishTime>
     </File>
     <File Include="bin/x64/SqlServerSpatial160.dll">
       <publishTime>03/06/2025 08:48:07</publishTime>
@@ -586,10 +587,28 @@
       <publishTime>03/06/2025 08:48:18</publishTime>
     </File>
     <File Include="Content/Styles.css">
-      <publishTime>04/23/2025 18:58:44</publishTime>
+      <publishTime>06/04/2025 11:05:35</publishTime>
     </File>
     <File Include="Global.asax">
       <publishTime>03/06/2025 08:48:13</publishTime>
+    </File>
+    <File Include="Images/DateTime.bmp">
+      <publishTime>04/30/2025 09:21:13</publishTime>
+    </File>
+    <File Include="Images/Machine1.bmp">
+      <publishTime>04/28/2025 19:54:19</publishTime>
+    </File>
+    <File Include="Images/Machine2.bmp">
+      <publishTime>04/28/2025 19:54:19</publishTime>
+    </File>
+    <File Include="Images/Machine3.bmp">
+      <publishTime>04/28/2025 19:54:19</publishTime>
+    </File>
+    <File Include="Images/Machine4.bmp">
+      <publishTime>04/28/2025 19:54:19</publishTime>
+    </File>
+    <File Include="Images/Switch.bmp">
+      <publishTime>04/30/2025 09:21:13</publishTime>
     </File>
     <File Include="ReportViewerWebForm.aspx">
       <publishTime>03/06/2025 08:48:13</publishTime>
@@ -629,6 +648,9 @@
     </File>
     <File Include="Scripts/bootstrap.min.js.map">
       <publishTime>03/06/2025 08:48:19</publishTime>
+    </File>
+    <File Include="Scripts/gauge.js">
+      <publishTime>05/28/2025 13:24:11</publishTime>
     </File>
     <File Include="Scripts/jquery-3.7.1.js">
       <publishTime>03/06/2025 08:48:19</publishTime>
@@ -675,11 +697,17 @@
     <File Include="Views/Alert/ListGroups.cshtml">
       <publishTime>03/06/2025 08:48:19</publishTime>
     </File>
+    <File Include="Views/Baader/Baader.cshtml">
+      <publishTime>05/08/2025 12:43:08</publishTime>
+    </File>
+    <File Include="Views/CheckWeight/CheckWeight.cshtml">
+      <publishTime>05/12/2025 14:53:31</publishTime>
+    </File>
     <File Include="Views/CubePieceCount/CubePieceCount.cshtml">
-      <publishTime>04/23/2025 18:58:44</publishTime>
+      <publishTime>06/04/2025 11:05:35</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>04/03/2025 10:46:43</publishTime>
+      <publishTime>05/28/2025 13:24:11</publishTime>
     </File>
     <File Include="Views/Home/PlantMap.cshtml">
       <publishTime>04/04/2025 09:15:06</publishTime>
@@ -689,6 +717,9 @@
     </File>
     <File Include="Views/Home/Setup.cshtml">
       <publishTime>03/06/2025 08:48:19</publishTime>
+    </File>
+    <File Include="Views/LobsterPieceCount/LobsterPieceCount.cshtml">
+      <publishTime>06/04/2025 11:05:35</publishTime>
     </File>
     <File Include="Views/Login/CreateAccount.cshtml">
       <publishTime>03/06/2025 08:48:19</publishTime>
@@ -712,28 +743,40 @@
       <publishTime>03/27/2025 13:44:40</publishTime>
     </File>
     <File Include="Views/ScaleWeight/ScaleWeight.cshtml">
-      <publishTime>04/23/2025 18:58:44</publishTime>
+      <publishTime>06/04/2025 11:05:35</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>03/27/2025 13:44:40</publishTime>
+      <publishTime>05/28/2025 13:24:11</publishTime>
     </File>
     <File Include="Views/Station/AlertSilenced.cshtml">
       <publishTime>03/06/2025 08:48:19</publishTime>
     </File>
     <File Include="Views/Station/EditStation.cshtml">
-      <publishTime>03/06/2025 08:48:20</publishTime>
+      <publishTime>05/28/2025 13:24:11</publishTime>
     </File>
     <File Include="Views/Station/ListStations.cshtml">
       <publishTime>03/06/2025 08:48:20</publishTime>
     </File>
+    <File Include="Views/Temperature/DowningTemperature.cshtml">
+      <publishTime>05/28/2025 13:24:11</publishTime>
+    </File>
+    <File Include="Views/Temperature/Temperature.cshtml">
+      <publishTime>05/28/2025 13:24:11</publishTime>
+    </File>
+    <File Include="Views/Transaction/Transaction.cshtml">
+      <publishTime>06/04/2025 11:05:35</publishTime>
+    </File>
     <File Include="Views/web.config">
       <publishTime>03/06/2025 08:48:19</publishTime>
+    </File>
+    <File Include="Views/Weights/Weights.cshtml">
+      <publishTime>05/12/2025 14:53:31</publishTime>
     </File>
     <File Include="Views/_ViewStart.cshtml">
       <publishTime>03/06/2025 08:48:19</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>04/04/2025 09:22:46</publishTime>
+      <publishTime>06/23/2025 15:36:39</publishTime>
     </File>
     <File Include="x64/SqlServerSpatial160.dll">
       <publishTime>03/06/2025 08:48:07</publishTime>

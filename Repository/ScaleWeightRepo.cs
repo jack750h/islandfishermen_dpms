@@ -114,7 +114,7 @@ namespace Repository
                 Employee = row["Employee"] != DBNull.Value ? Convert.ToInt16(row["Employee"]) : 0,
                 EmplName = row["EmplName"].ToString(),
                 DeviceNo = row["DeviceNo"] != DBNull.Value ? Convert.ToInt16(row["DeviceNo"]) : 0,
-                ProductID = row["Product"] != DBNull.Value ? Convert.ToInt16(row["Product"]) : 0,
+                ProductID = row["ProductID"] != DBNull.Value ? Convert.ToInt16(row["ProductID"]) : 0,
                 ProdName = row["ProdName"].ToString(),
                 TotalWeight = row["TotalWeight"] != DBNull.Value ? Convert.ToDouble(row["TotalWeight"]) : 0.0
             };
