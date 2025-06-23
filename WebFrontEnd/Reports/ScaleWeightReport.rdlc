@@ -438,7 +438,7 @@
                   <Width>5.65102cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.99542cm</Width>
+                  <Width>2.15417cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.91792cm</Width>
@@ -864,7 +864,7 @@
             <DataSetName>ScaleWeightByEmpl</DataSetName>
             <Top>1.75454cm</Top>
             <Height>1.2cm</Height>
-            <Width>20.06894cm</Width>
+            <Width>20.22769cm</Width>
             <ZIndex>1</ZIndex>
             <Style>
               <Border>
@@ -881,7 +881,7 @@
           <BackgroundColor>White</BackgroundColor>
         </Style>
       </Body>
-      <Width>7.93774in</Width>
+      <Width>7.96366in</Width>
       <Page>
         <PageHeader>
           <Height>1.36437cm</Height>

@@ -62,7 +62,7 @@ namespace Repository
                 new ParmStruct("@Date", SqlDbType.Date, 0, date, ParameterDirection.Input),
             };
 
-            DataTable dt = db.GetData("GetScaleWeightDataByEmpl", parms);
+            DataTable dt = db.GetData("spGetScaleWeightByEmplSummary", parms);
 
             foreach (DataRow row in dt.Rows)
             {
