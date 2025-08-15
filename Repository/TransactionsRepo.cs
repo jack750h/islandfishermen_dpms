@@ -68,7 +68,7 @@ namespace Repository
                 Product_ID = row["Product_ID"] != DBNull.Value ? Convert.ToInt16(row["Product_ID"]) : 0,
                 TransNo = row["TransNo"] != DBNull.Value ? Convert.ToInt64(row["TransNo"]) : 0,
                 Device_ID = row["Device_ID"] != DBNull.Value ? Convert.ToInt16(row["Device_ID"]) : 0,
-                DeviceName = row["DeviceName"] != DBNull.Value ? Convert.ToString(row["DeviceName"]) : "",
+                DeviceName = "", //row["DeviceName"] != DBNull.Value ? Convert.ToString(row["DeviceName"]) : "",
                 Gross = row["Gross"] != DBNull.Value ? Convert.ToDouble(row["Gross"]) : 0.0,
                 Tare = row["Tare"] != DBNull.Value ? Convert.ToDouble(row["Tare"]) : 0.0,
                 Net = row["Net"] != DBNull.Value ? Convert.ToDouble(row["Net"]) : 0.0,
