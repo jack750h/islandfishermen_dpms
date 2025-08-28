@@ -3,15 +3,15 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>C:\Users\JacquesBouchard\Desktop\IFCoop</_PublishTargetUrl>
-    <History>True|2025-08-14T18:34:53.5164908Z||;True|2025-06-23T15:59:02.0763380-03:00||;True|2025-06-23T15:54:10.5520356-03:00||;True|2025-06-23T15:36:39.6616823-03:00||;True|2025-04-23T19:00:29.0198760-03:00||;True|2025-04-04T09:22:47.9875941-03:00||;</History>
+    <History>True|2025-08-28T14:09:49.7069962Z||;True|2025-08-28T11:02:30.1654431-03:00||;True|2025-08-14T15:34:53.5164908-03:00||;True|2025-06-23T15:59:02.0763380-03:00||;True|2025-06-23T15:54:10.5520356-03:00||;True|2025-06-23T15:36:39.6616823-03:00||;True|2025-04-23T19:00:29.0198760-03:00||;True|2025-04-04T09:22:47.9875941-03:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/DAL.dll">
-      <publishTime>08/14/2025 15:34:51</publishTime>
+      <publishTime>08/28/2025 11:02:28</publishTime>
     </File>
     <File Include="bin/DAL.pdb">
-      <publishTime>08/14/2025 15:34:51</publishTime>
+      <publishTime>08/28/2025 11:02:28</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.Common.resources.dll">
       <publishTime>03/06/2025 08:48:05</publishTime>
@@ -224,10 +224,10 @@
       <publishTime>03/06/2025 08:48:09</publishTime>
     </File>
     <File Include="bin/Repository.dll">
-      <publishTime>08/14/2025 15:34:51</publishTime>
+      <publishTime>08/28/2025 11:02:28</publishTime>
     </File>
     <File Include="bin/Repository.pdb">
-      <publishTime>08/14/2025 15:34:51</publishTime>
+      <publishTime>08/28/2025 11:02:28</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
       <publishTime>03/06/2025 08:48:03</publishTime>
@@ -344,10 +344,10 @@
       <publishTime>03/06/2025 08:48:07</publishTime>
     </File>
     <File Include="bin/Service.dll">
-      <publishTime>08/14/2025 15:34:51</publishTime>
+      <publishTime>08/28/2025 11:02:28</publishTime>
     </File>
     <File Include="bin/Service.pdb">
-      <publishTime>08/14/2025 15:34:51</publishTime>
+      <publishTime>08/28/2025 11:02:28</publishTime>
     </File>
     <File Include="bin/stdole.dll">
       <publishTime>03/18/2010 23:21:56</publishTime>
@@ -401,10 +401,10 @@
       <publishTime>04/04/2025 09:22:45</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.dll">
-      <publishTime>08/14/2025 15:34:52</publishTime>
+      <publishTime>08/28/2025 11:09:48</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.pdb">
-      <publishTime>08/14/2025 15:34:52</publishTime>
+      <publishTime>08/28/2025 11:09:48</publishTime>
     </File>
     <File Include="bin/x64/SqlServerSpatial160.dll">
       <publishTime>03/06/2025 08:48:07</publishTime>
@@ -764,7 +764,7 @@
       <publishTime>05/28/2025 13:24:11</publishTime>
     </File>
     <File Include="Views/Transaction/Transaction.cshtml">
-      <publishTime>06/04/2025 11:05:35</publishTime>
+      <publishTime>08/28/2025 10:46:34</publishTime>
     </File>
     <File Include="Views/web.config">
       <publishTime>03/06/2025 08:48:19</publishTime>

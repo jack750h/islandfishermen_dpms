@@ -20,7 +20,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly TransactionService service = new TransactionService();
 
-        public ActionResult Transaction()
+        public ActionResult Transaction(DateTime? date = null, DateTime? date_1 = null)
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
@@ -29,12 +29,26 @@ namespace WebFrontEnd.Controllers
                 if (TempData["Msg"].ToString() != string.Empty)
                     ViewBag.Msg = TempData["Msg"].ToString();
 
+            if (date == null)
+                date = DateTime.Today;
+
+            if (date_1 == null)
+                date_1 = DateTime.Today;
+
+            ViewBag.StartDate = date?.ToString("yyyy-MM-dd") ?? DateTime.Now.ToString("yyyy-MM-dd");
+            ViewBag.EndDate = date_1?.ToString("yyyy-MM-dd") ?? DateTime.Now.ToString("yyyy-MM-dd");
+
             //Transaction Total
-            decimal totalNet = service.GetTotalNet(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"));
+
+            //decimal totalNet = service.GetTotalNet(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"));
+            //ViewBag.GrandTotal = totalNet;
+
+            //ViewBag.ReportViewer = GenerateProductionReport(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"));
+
+            decimal totalNet = service.GetTotalNet(date?.ToString("yyyy-MM-dd"), date_1?.ToString("yyyy-MM-dd"));
             ViewBag.GrandTotal = totalNet;
 
-            ViewBag.ReportViewer = GenerateProductionReport(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"));
-
+            ViewBag.ReportViewer = GenerateProductionReport(date?.ToString("yyyy-MM-dd"), date_1?.ToString("yyyy-MM-dd"));
 
             return View();
         }

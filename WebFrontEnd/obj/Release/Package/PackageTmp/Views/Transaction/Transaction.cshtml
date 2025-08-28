@@ -23,12 +23,11 @@
                 <div class="row mb-2">
                     <div class="col-md-6">
                         <label for="date" class="form-label text-start d-block">Start Date:</label>
-                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                        @Html.TextBox("date", (string)ViewBag.StartDate, new { @class = "form-control", type = "date" })
                     </div>
-                    <br />
                     <div class="col-md-6">
                         <label for="date_1" class="form-label text-start d-block">End Date:</label>
-                        @Html.TextBox("date_1", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                        @Html.TextBox("date_1", (string)ViewBag.EndDate, new { @class = "form-control", type = "date" })
                     </div>
                 </div>
                 <br />
