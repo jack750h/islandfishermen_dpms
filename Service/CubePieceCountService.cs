@@ -44,6 +44,11 @@ namespace Service
             return data;
         }
 
+        public List<CubeStations> GetCubeCountPerStation(string date1)
+        {
+            return cube_repo.GetCubeCountPerStation(date1);
+        }
+
         public (List<CubePieceCountSummary>, List<CubePieceCountSummary>, List<CubePieceCountSummary>) RetrieveCubePieceCountSummary(string date1)
         {
             var cubeData = cube_repo.GetCubePieceCountSummary(date1);
@@ -65,5 +70,6 @@ namespace Service
 
             return (cubeData, totalPieces, averagePieces);
         }
+        
     }
 }

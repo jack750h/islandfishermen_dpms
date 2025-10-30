@@ -110,4 +110,76 @@ namespace Model
         [Display(Name = "ActiveDevice")]
         public int ActiveDevice { get; set; }
     }
+
+
+    public class CubeStations
+    {
+
+        [Display(Name = "Station 01")]
+        public string Station1 { get; set; }
+
+        [Display(Name = "Station 02")]
+        public string Station2 { get; set; }
+
+        [Display(Name = "Station 03")]
+        public string Station3 { get; set; }
+
+        [Display(Name = "Station 04")]
+        public string Station4 { get; set; }
+
+        [Display(Name = "Station 05")]
+        public string Station5 { get; set; }
+
+        [Display(Name = "Station 06")]
+        public string Station6 { get; set; }
+
+        [Display(Name = "Station 07")]
+        public string Station7 { get; set; }
+
+        [Display(Name = "Station 08")]
+        public string Station8 { get; set; }
+
+        [Display(Name = "Station 09")]
+        public string Station9 { get; set; }
+
+        [Display(Name = "Station 10")]
+        public string Station10 { get; set; }
+
+        [Display(Name = "Station 11")]
+        public string Station11 { get; set; }
+
+        [Display(Name = "Station 12")]
+        public string Station12 { get; set; }
+
+        [Display(Name = "Station 13")]
+        public string Station13 { get; set; }
+
+        [Display(Name = "Station 14")]
+        public string Station14 { get; set; }
+
+        [Display(Name = "Station 15")]
+        public string Station15 { get; set; }
+
+        [Display(Name = "Station 16")]
+        public string Station16 { get; set; }
+
+        [Display(Name = "Station 17")]
+        public string Station17 { get; set; }
+
+        [Display(Name = "Station 18")]
+        public string Station18 { get; set; }
+
+        [Display(Name = "Station 19")]
+        public string Station19 { get; set; }
+
+        [Display(Name = "Station 20")]
+        public string Station20 { get; set; }
+
+        [Display(Name = "Station 21")]
+        public string Station21 { get; set; }
+
+        [Display(Name = "Station 22")]
+        public string Station22 { get; set; }
+
+    }
 }

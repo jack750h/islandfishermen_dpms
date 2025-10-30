@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using System.Diagnostics;
+using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 
 namespace WebFrontEnd.Controllers
 {
@@ -63,10 +64,11 @@ namespace WebFrontEnd.Controllers
             List<CubePieceCountSummary> average) summary)
         {
             var selectedDate = date ?? DateTime.Now;
-            
-            //report view
-            ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), summary.raw);
 
+            List<CubeStations> info = service.GetCubeCountPerStation(selectedDate.ToString("yyyy-MM-dd"));
+
+            //report view
+            ViewBag.ReportViewer = GeneratePieceCountReport(selectedDate.ToString(), summary.raw, info);
 
             //graph
 
@@ -126,7 +128,7 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        private ReportViewer GeneratePieceCountReport(string date, List<CubePieceCountSummary> data)
+        private ReportViewer GeneratePieceCountReport(string date, List<CubePieceCountSummary> data, List<CubeStations> info)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -138,6 +140,7 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\CubePieceCountReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeSummary", data));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("CubeStations", info));
             ReportParameter repDateTime = new ReportParameter("repDateTime", Convert.ToDateTime(date).ToString("dddd, MMMM dd, yyyy"));
             reportViewer.LocalReport.SetParameters(repDateTime);
 

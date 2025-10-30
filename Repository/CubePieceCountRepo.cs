@@ -131,5 +131,49 @@ namespace Repository
             return results;
         }
 
+        public List<CubeStations> GetCubeCountPerStation(string date)
+        {
+            List<CubeStations> info = new List<CubeStations>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@selectedDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+            DataTable dt = db.GetData("spGetCubeCountsPerStations", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                CubeStations cubeData = new CubeStations
+                {
+                    Station1 = row["Station1"].ToString(),
+                    Station2 = row["Station2"].ToString(),
+                    Station3 = row["Station3"].ToString(),
+                    Station4 = row["Station4"].ToString(),
+                    Station5 = row["Station5"].ToString(),
+                    Station6 = row["Station6"].ToString(),
+                    Station7 = row["Station7"].ToString(),
+                    Station8 = row["Station8"].ToString(),
+                    Station9 = row["Station9"].ToString(),
+                    Station10 = row["Station10"].ToString(),
+                    Station11 = row["Station11"].ToString(),
+                    Station12 = row["Station12"].ToString(),
+                    Station13 = row["Station13"].ToString(),
+                    Station14 = row["Station14"].ToString(),
+                    Station15 = row["Station15"].ToString(),
+                    Station16 = row["Station16"].ToString(),
+                    Station17 = row["Station17"].ToString(),
+                    Station18 = row["Station18"].ToString(),
+                    Station19 = row["Station19"].ToString(),
+                    Station20 = row["Station20"].ToString(),
+                    Station21 = row["Station21"].ToString(),
+                    Station22 = row["Station22"].ToString(),
+                };
+
+                info.Add(cubeData);
+            }
+            return info;
+        }
+
     }
 }
