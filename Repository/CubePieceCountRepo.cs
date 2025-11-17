@@ -55,8 +55,8 @@ namespace Repository
             return new CubePieceCountSummary
             {
                 GroupTimeStamp = Convert.ToDateTime(row["GroupedTimeStamp"]),
-                TotalPieceCount = row["TotalPieces"] != DBNull.Value ? Convert.ToInt16(row["TotalPieces"]) : 0,
-                ActiveDevice = row["ActiveDevice"] != DBNull.Value ? Convert.ToInt16(row["ActiveDevice"]) : 0,
+                TotalPieceCount = row["TotalPieces"] != DBNull.Value ? Convert.ToInt32(row["TotalPieces"]) : 0,
+                ActiveDevice = row["ActiveDevice"] != DBNull.Value ? Convert.ToInt32(row["ActiveDevice"]) : 0,
                 AveragePieceCount = row["AveragePerSorter"] != DBNull.Value ? Convert.ToDouble(row["AveragePerSorter"]) : 0.0
             };
         }

@@ -182,4 +182,16 @@ namespace Model
         public string Station22 { get; set; }
 
     }
+
+    public class CubeStations2
+    {
+
+        [Display(Name = "Station")]
+        public string Station { get; set; }
+
+        [Display(Name = "Count")]
+        public string Counts { get; set; }
+
+
+    }
 }
