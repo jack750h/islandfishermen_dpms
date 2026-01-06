@@ -37,5 +37,10 @@ namespace Service
         {
             return cube_repo.GetLobsterStationCount(date);
         }
+
+        public List<LobsterStationPieceCount> GetLobsterStationCount2(DateTime? startDate, DateTime? endDate)
+        {
+            return cube_repo.GetLobsterStationCount2(startDate, endDate);
+        }
     }
 }

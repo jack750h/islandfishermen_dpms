@@ -33,5 +33,9 @@ namespace Model
         [Display(Name = "Transaction Date")]
         public DateTime TransDateTime { get; set; }
 
+
+        [Display(Name = "AvgPerHours")]
+        public decimal AvgPerHrs { get; set; }
+
     }
 }

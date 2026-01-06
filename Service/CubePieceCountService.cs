@@ -49,6 +49,11 @@ namespace Service
             return cube_repo.GetCubeCountPerStation(date1);
         }
 
+        public List<CubeStations2> GetCubeCountPerStation2(DateTime? startDate, DateTime? endDate)
+        {
+            return cube_repo.GetCubeCountPerStation2(startDate, endDate);
+        }
+
         public (List<CubePieceCountSummary>, List<CubePieceCountSummary>, List<CubePieceCountSummary>) RetrieveCubePieceCountSummary(string date1)
         {
             var cubeData = cube_repo.GetCubePieceCountSummary(date1);

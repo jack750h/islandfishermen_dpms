@@ -190,8 +190,9 @@ namespace Model
         public string Station { get; set; }
 
         [Display(Name = "Count")]
-        public string Counts { get; set; }
+        public decimal Counts { get; set; }
 
-
+        [Display(Name = "AvgPerHours")]
+        public decimal AvgPerHrs { get; set; }
     }
 }

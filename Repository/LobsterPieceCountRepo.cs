@@ -36,6 +36,7 @@ namespace Repository
                 Station = row["Station"] != DBNull.Value ? Convert.ToInt16(row["Station"]) : 0,
                 TotalCount = row["BatchCount"] != DBNull.Value ? Convert.ToInt16(row["BatchCount"]) : 0,
                 TransDateTime = row["TransDateTime"] != DBNull.Value ? Convert.ToDateTime(row["TransDateTime"]) : DateTime.MinValue,
+                AvgPerHrs = Convert.ToDecimal(row["avgPerHrs"])
             };
         }
 
@@ -73,6 +74,29 @@ namespace Repository
 
 
             DataTable dt = db.GetData("spGetBatchCountByStation", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedLobsterStationCountData(row));
+            }
+
+
+            return results;
+        }
+
+        public List<LobsterStationPieceCount> GetLobsterStationCount2(DateTime? startDate, DateTime? endDate)
+        {
+
+            List<LobsterStationPieceCount> results = new List<LobsterStationPieceCount>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@StartDate", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("@EndDate", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input)
+            };
+
+
+            DataTable dt = db.GetData("spGetBatchCountByStation2", parms);
 
             foreach (DataRow row in dt.Rows)
             {

@@ -175,5 +175,30 @@ namespace Repository
             return info;
         }
 
+        public List<CubeStations2> GetCubeCountPerStation2(DateTime? startDate, DateTime? endDate)
+        {
+            List<CubeStations2> info = new List<CubeStations2>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@StartDateTime", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("@EndDateTime", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetCubeCountsPerStations2", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                CubeStations2 cubeData = new CubeStations2
+                {
+                    Station = row["Station"].ToString(),
+                    Counts = Convert.ToDecimal(row["Counts"]),
+                    AvgPerHrs = Convert.ToDecimal(row["avgPerHrs"])
+                };
+
+                info.Add(cubeData);
+            }
+            return info;
+        }
     }
 }

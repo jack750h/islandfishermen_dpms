@@ -10,9 +10,9 @@
 
 
         <div class="total_container">
-            <p>
+            @*<p>
                 Grand Total: @ViewBag.GrandTotal
-            </p>
+            </p>*@
         </div>
 
         @*<div style="margin: 20px 0px; width: 100%; height: 500px; position: relative;">
@@ -40,8 +40,14 @@
         {
             <div class="container">
                 <div class="row">
-                    <div class="col-md-10" style="margin-bottom: 10px">
-                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date", @id = "selectedDate" })
+                    <div class="col-md-5" style="margin-bottom: 10px">
+                        <label>Start Date & Time:</label>
+                        @Html.TextBox("startDateTime", DateTime.Now.Date.ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", @id = "startDateTime" })
+                    </div>
+
+                    <div class="col-md-5" style="margin-bottom: 10px">
+                        <label>End Date & Time:</label>
+                        @Html.TextBox("endDateTime", DateTime.Now.Date.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", @id = "endDateTime" })
                     </div>
 
                     <div class="col-md-2">
@@ -161,7 +167,7 @@
     });
     function updateChart() {
         // Get selected dates from your inputs (e.g., date pickers)
-        const startDate = document.getElementById("selectedDate").value;
+        const startDate = document.getElementById("startDateTime").value;
 
         fetch(`/CubePieceCount/PlotCubeCountGraph?date=${startDate}`)
             .then(response => response.json())
