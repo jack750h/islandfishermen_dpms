@@ -107,7 +107,7 @@ namespace Model
     {
         public List<ScaleWeightHourlyData> HourlySummaries { get; set; }
         public ScaleWeightGrandTotalData GrandTotal { get; set; }
-        public DateTime SelectedDate { get; set; }
+        public DateTime? SelectedDate { get; set; }
     }
 
     public class ScaleWeightByEmpl
@@ -129,6 +129,10 @@ namespace Model
 
         [Display(Name = "Total Weight")]
         public double TotalWeight { get; set; }
+
+        [Display(Name = "AvgPerHrs")]
+        public decimal AvgPerHrs { get; set; }
+        
 
     }
 }

@@ -10,9 +10,9 @@
         @Html.ActionLink("Back", "Weights", "Weights", null, new { @class = "btn btn-secondary", @style = "display:block;" })
 
         <div class="total_container">
-            <p>
+            @*<p>
                 Grand Total: @ViewBag.GrandTotal
-            </p>
+            </p>*@
             <p>
                 Average per hour: @ViewBag.Average
             </p>
@@ -28,8 +28,14 @@
         {
             <div class="container">
                 <div class="row">
-                    <div class="col-md-10" style="margin-bottom: 10px">
-                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                    <div class="col-md-5" style="margin-bottom: 10px">
+                        <label>Start Date & Time:</label>
+                        @Html.TextBox("startDateTime", DateTime.Now.Date.ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", @id = "startDateTime" })
+                    </div>
+
+                    <div class="col-md-5" style="margin-bottom: 10px">
+                        <label>End Date & Time:</label>
+                        @Html.TextBox("endDateTime", DateTime.Now.Date.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", @id = "endDateTime" })
                     </div>
 
                     <div class="col-md-2">

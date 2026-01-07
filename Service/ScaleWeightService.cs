@@ -36,6 +36,10 @@ namespace Service
             return repo.GetScaleWeightSummary(date);
         }
 
+        public ScaleWeightSummary GetScaleWeightSummary2(DateTime? startDate, DateTime? endDate)
+        {
+            return repo.GetScaleWeightSummary2(startDate, endDate);
+        }
         public List<ScaleWeightHourlyData> GetScaleWeightListData()
         {
             return repo.hourly_summaries;
@@ -45,6 +49,11 @@ namespace Service
         public List<ScaleWeightByEmpl> GetScaleWeightDataByEmpl(string date)
         {
             return repo.GetScaleWeightDataByEmpl(date);
+        }
+
+        public List<ScaleWeightByEmpl> GetScaleWeightDataByEmpl2(DateTime? startDate, DateTime? endDate)
+        {
+            return repo.GetScaleWeightDataByEmpl2(startDate, endDate);
         }
 
     }

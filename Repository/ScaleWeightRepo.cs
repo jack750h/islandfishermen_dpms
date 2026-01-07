@@ -72,6 +72,27 @@ namespace Repository
             return results;
         }
 
+        public List<ScaleWeightByEmpl> GetScaleWeightDataByEmpl2(DateTime? startDate, DateTime? endDate)
+        {
+
+            List<ScaleWeightByEmpl> results = new List<ScaleWeightByEmpl>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@StartDate", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("@EndDate", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetScaleWeightByEmplSummary2", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedScaleWeightByEmpl(row));
+            }
+
+            return results;
+        }
+
         public List<ScaleWeightBonus> GetScaleWeightBonusList(string date)
         {
             List<ScaleWeightBonus> results = new List<ScaleWeightBonus>();
@@ -116,7 +137,8 @@ namespace Repository
                 DeviceNo = row["DeviceNo"] != DBNull.Value ? Convert.ToInt16(row["DeviceNo"]) : 0,
                 ProductID = row["ProductID"] != DBNull.Value ? Convert.ToInt16(row["ProductID"]) : 0,
                 ProdName = row["ProdName"].ToString(),
-                TotalWeight = row["TotalWeight"] != DBNull.Value ? Convert.ToDouble(row["TotalWeight"]) : 0.0
+                TotalWeight = row["TotalWeight"] != DBNull.Value ? Convert.ToDouble(row["TotalWeight"]) : 0.0,
+                AvgPerHrs = row["AvgPerHrs"] != DBNull.Value ? Convert.ToDecimal(row["AvgPerHrs"]) : 0
             };
         }
 
@@ -153,6 +175,41 @@ namespace Repository
                 GrandTotal = grandTotal
             };
         }
+
+        public ScaleWeightSummary GetScaleWeightSummary2(DateTime? startDate, DateTime? endDate)
+        {
+
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@StartDate", SqlDbType.DateTime) { Value = startDate },
+                new SqlParameter("@EndDate", SqlDbType.DateTime) { Value = endDate }
+            };
+
+            var (hourlySummaries, grandTotal) = DbHelper.ExecuteTwoResultSets(
+                "spGetScaleWeightSummary2",
+                parameters,
+                reader => new ScaleWeightHourlyData
+                {
+                    HourStart = reader.GetDateTime(0),
+                    TotalWeightPerHour = reader.IsDBNull(1) ? 0 : reader.GetDouble(1),
+                    AverageWeightPerHour = reader.IsDBNull(2) ? 0 : reader.GetDouble(2),
+                    Units = reader.IsDBNull(3) ? "" : reader.GetString(3)
+                },
+                reader => new ScaleWeightGrandTotalData
+                {
+                    GrandTotalNetWeight = reader.IsDBNull(0) ? 0 : reader.GetDouble(0),
+                    GrandAverageNetWeight = reader.IsDBNull(1) ? 0 : reader.GetDouble(1)
+                }
+            );
+            hourly_summaries = hourlySummaries;
+            return new ScaleWeightSummary
+            {
+                SelectedDate = startDate,
+                HourlySummaries = hourlySummaries,
+                GrandTotal = grandTotal
+            };
+        }
+
 
         public List<ScaleWeightHourlyData> scaleWeightList()
         {

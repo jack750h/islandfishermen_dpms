@@ -9,9 +9,9 @@
         @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
 
         <div class="total_container">
-            <p>
+            @*<p>
                 Grand Total: @ViewBag.GrandTotal
-            </p>
+            </p>*@
             <p>
                 Average per hour: @ViewBag.Average
             </p>
@@ -27,11 +27,18 @@
         {
             <div class="container">
                 <div class="row">
-                    <div class="col-md-10" style="margin-bottom: 10px">
-                        @Html.TextBox("date", DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date", @id = "selectedDate" })
+                    <div class="col-md-5" style="margin-bottom: 10px">
+                        <label>Start Date & Time:</label>
+                        @Html.TextBox("startDateTime", DateTime.Now.Date.ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", @id = "startDateTime" })
+                    </div>
+
+                    <div class="col-md-5" style="margin-bottom: 10px">
+                        <label>End Date & Time:</label>
+                        @Html.TextBox("endDateTime", DateTime.Now.Date.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", type = "datetime-local", @id = "endDateTime" })
                     </div>
 
                     <div class="col-md-2">
+                        <label>&nbsp;</label>
                         <input type="submit" class="btn btn-secondary btn-block btn-full-width" value="Search" />
                     </div>
                 </div>
@@ -71,10 +78,7 @@
         console.log('Active Devices:', activeDevices);
         console.log('Active Devices Array:', activeDevicesArray);
 
-
         var ctx = document.getElementById('pieceCountChart').getContext('2d');
-
-
 
         var mixedChart = new Chart(ctx, {
             type: 'bar',
@@ -113,7 +117,6 @@
                             text: 'Total Pieces'
                         },
                         ticks: {
-
                             color: 'rgba(255, 99, 132, 1)'
                         }
                     },
@@ -125,16 +128,11 @@
                             text: 'Average Pieces'
                         },
                         ticks: {
-
                             color: 'rgba(54, 162, 235, 1)'
                         },
                         grid: {
                             drawOnChartArea: false
-                        },
-                        ticks: {
-                            color: 'rgba(54, 162, 235, 1)',
-
-                        },
+                        }
                     }
                 },
                 plugins: {
@@ -143,10 +141,9 @@
                     },
                     tooltip: {
                         callbacks: {
-                            
                             afterBody: function (context) {
-                                const index = context[0].dataIndex; // Get the index from the first tooltip item
-                                const label = context[0].label;     // Get the label from the first tooltip item
+                                const index = context[0].dataIndex;
+                                const label = context[0].label;
 
                                 console.log("Tooltip Index:", index);
                                 console.log("Tooltip Label:", label);
@@ -154,7 +151,7 @@
                                 if (activeDevices[label] !== undefined) {
                                     return 'Active Devices: ' + activeDevices[label];
                                 }
-                                return 'Active Devices: 0'; // Default/fallback
+                                return 'Active Devices: 0';
                             }
                         }
                     },
@@ -162,11 +159,12 @@
             }
         });
     });
-    function updateChart() {
-        // Get selected dates from your inputs (e.g., date pickers)
-        const startDate = document.getElementById("selectedDate").value;
 
-        fetch(`/CubePieceCount/PlotCubeCountGraph?date=${startDate}`)
+    function updateChart() {
+        const startDateTime = document.getElementById("startDateTime").value;
+        const endDateTime = document.getElementById("endDateTime").value;
+
+        fetch(`/CubePieceCount/PlotCubeCountGraph?startDateTime=${startDateTime}&endDateTime=${endDateTime}`)
             .then(response => response.json())
             .then(data => {
                 chart.data.labels = data.labels;
@@ -177,4 +175,3 @@
 
     setInterval(updateChart, 300000);
 </script>
-
