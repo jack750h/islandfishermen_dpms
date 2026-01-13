@@ -46,6 +46,7 @@
     <Compile Include="Entities\CubePieceCount.cs" />
     <Compile Include="Entities\AccessLevel.cs" />
     <Compile Include="Entities\AlertClasses.cs" />
+    <Compile Include="Entities\Device.cs" />
     <Compile Include="Entities\LobsterPieceCount.cs" />
     <Compile Include="Entities\Login.cs" />
     <Compile Include="Entities\PieceCount.cs" />

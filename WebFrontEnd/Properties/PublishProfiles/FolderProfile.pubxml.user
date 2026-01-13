@@ -3,15 +3,15 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>C:\Users\JacquesBouchard\Desktop\IFCoop</_PublishTargetUrl>
-    <History>True|2026-01-07T17:47:33.3648432Z||;True|2025-11-07T15:57:38.4798358-04:00||;True|2025-10-30T16:31:42.2446180-03:00||;True|2025-08-28T11:09:49.7069962-03:00||;True|2025-08-28T11:02:30.1654431-03:00||;True|2025-08-14T15:34:53.5164908-03:00||;True|2025-06-23T15:59:02.0763380-03:00||;True|2025-06-23T15:54:10.5520356-03:00||;True|2025-06-23T15:36:39.6616823-03:00||;True|2025-04-23T19:00:29.0198760-03:00||;True|2025-04-04T09:22:47.9875941-03:00||;</History>
+    <History>True|2026-01-09T18:06:41.2696772Z||;True|2026-01-07T13:47:33.3648432-04:00||;True|2025-11-07T15:57:38.4798358-04:00||;True|2025-10-30T16:31:42.2446180-03:00||;True|2025-08-28T11:09:49.7069962-03:00||;True|2025-08-28T11:02:30.1654431-03:00||;True|2025-08-14T15:34:53.5164908-03:00||;True|2025-06-23T15:59:02.0763380-03:00||;True|2025-06-23T15:54:10.5520356-03:00||;True|2025-06-23T15:36:39.6616823-03:00||;True|2025-04-23T19:00:29.0198760-03:00||;True|2025-04-04T09:22:47.9875941-03:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/DAL.dll">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/DAL.pdb">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.Common.resources.dll">
       <publishTime>03/06/2025 08:48:05</publishTime>
@@ -182,10 +182,10 @@
       <publishTime>03/06/2025 08:48:07</publishTime>
     </File>
     <File Include="bin/Model.dll">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/Model.pdb">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/Newtonsoft.Json.Bson.dll">
       <publishTime>03/06/2025 08:48:08</publishTime>
@@ -224,10 +224,10 @@
       <publishTime>03/06/2025 08:48:09</publishTime>
     </File>
     <File Include="bin/Repository.dll">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/Repository.pdb">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
       <publishTime>03/06/2025 08:48:03</publishTime>
@@ -344,10 +344,10 @@
       <publishTime>03/06/2025 08:48:07</publishTime>
     </File>
     <File Include="bin/Service.dll">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/Service.pdb">
-      <publishTime>01/07/2026 13:47:31</publishTime>
+      <publishTime>01/09/2026 14:06:39</publishTime>
     </File>
     <File Include="bin/stdole.dll">
       <publishTime>03/18/2010 23:21:56</publishTime>
@@ -401,10 +401,10 @@
       <publishTime>04/04/2025 09:22:45</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.dll">
-      <publishTime>01/07/2026 13:47:32</publishTime>
+      <publishTime>01/09/2026 14:37:08</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.pdb">
-      <publishTime>01/07/2026 13:47:32</publishTime>
+      <publishTime>01/09/2026 14:37:08</publishTime>
     </File>
     <File Include="bin/x64/SqlServerSpatial160.dll">
       <publishTime>03/06/2025 08:48:07</publishTime>
@@ -706,8 +706,11 @@
     <File Include="Views/CubePieceCount/CubePieceCount.cshtml">
       <publishTime>01/06/2026 13:36:29</publishTime>
     </File>
+    <File Include="Views/Device/DevMonitoring.cshtml">
+      <publishTime>01/09/2026 14:36:06</publishTime>
+    </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>01/07/2026 08:52:38</publishTime>
+      <publishTime>01/08/2026 16:35:53</publishTime>
     </File>
     <File Include="Views/Home/PlantMap.cshtml">
       <publishTime>04/04/2025 09:15:06</publishTime>

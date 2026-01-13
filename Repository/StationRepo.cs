@@ -42,6 +42,20 @@ namespace Repository
 
             return info;
         }
+        
+        public List<Device> GetDeviceInfo()
+        {
+            List<Device> info = new List<Device>();
+
+            DataTable dt = db.GetData("spGetEnabledDeviceInfo");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateDeviceObj(row));
+            }
+
+            return info;
+        }
 
         public List<Station> GetStationsForPlantMap()
         {
@@ -169,6 +183,25 @@ namespace Repository
                 SilenceAlert = Convert.ToBoolean(row["SilenceAlert"]),
                 AutoReEnableAlerts = Convert.ToBoolean(row["AutoReEnableAlerts"]),
                 AllowSilence = Convert.ToBoolean(row["AllowSilence"])
+            };
+
+            return info;
+        }
+
+        private static Device PopulateDeviceObj(DataRow row)
+        {
+            Device info = new Device
+            {
+                IPAddress = row["IPAddress"].ToString(),
+                DeviceID = Convert.ToInt32(row["DeviceID"]),
+                DeviceName = row["DeviceName"].ToString(),
+                DeviceType = row["DeviceType"].ToString(),
+                FunctionNo = row["FunctionNo"].ToString(),
+                FunctionName = row["FunctionName"].ToString(),
+                Date_LastNoData = Convert.ToDateTime(row["Date_LastNoData"]),
+                Date_LastData = Convert.ToDateTime(row["Date_LastData"]),
+                DeviceTypeINT = Convert.ToInt32(row["DeviceTypeINT"]),
+                Online = row["Online"].ToString()
             };
 
             return info;

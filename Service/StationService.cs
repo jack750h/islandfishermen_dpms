@@ -29,6 +29,12 @@ namespace Service
             return repo.GetStations();
         }
 
+        public List<Device> GetDeviceInfo()
+        {
+            return repo.GetDeviceInfo();
+        }
+        
+
         public List<Station> GetStationsForPlantMap()
         {
             return repo.GetStationsForPlantMap();

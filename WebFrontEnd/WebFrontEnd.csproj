@@ -233,6 +233,7 @@
     <Compile Include="Controllers\CheckWeightController.cs" />
     <Compile Include="Controllers\CubePieceCountController.cs" />
     <Compile Include="Controllers\DataController.cs" />
+    <Compile Include="Controllers\DeviceController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LobsterPieceCountController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
@@ -286,6 +287,7 @@
     <Content Include="Views\Transaction\Transaction.cshtml" />
     <Content Include="Views\Temperature\Temperature.cshtml" />
     <Content Include="Views\Temperature\DowningTemperature.cshtml" />
+    <Content Include="Views\Device\DevMonitoring.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

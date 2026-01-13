@@ -62,14 +62,14 @@
                 </div>
 
                 @*<div class="col-md-6">
-                    <div class="card border-dark text-center shadow-sm h-100">
-                        <div class="card-body">
-                            <i class="fad fa-weight-hanging fa-2x mb-2" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
-                            <h5 class="card-title">Scale Weights</h5>
-                            @Html.ActionLink("Go", "ScaleWeight", "ScaleWeight", null, new { @class = "stretched-link", style = "font-size:0;" })
-                        </div>
-                    </div>
-                </div>*@
+            <div class="card border-dark text-center shadow-sm h-100">
+                <div class="card-body">
+                    <i class="fad fa-weight-hanging fa-2x mb-2" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
+                    <h5 class="card-title">Scale Weights</h5>
+                    @Html.ActionLink("Go", "ScaleWeight", "ScaleWeight", null, new { @class = "stretched-link", style = "font-size:0;" })
+                </div>
+            </div>
+        </div>*@
                 <div class="col-md-6">
                     <div class="card border-dark text-center shadow-sm h-100">
                         <div class="card-body">
@@ -99,15 +99,23 @@
                     </div>
                 </div>
 
-
-            <div class="col-12">
-                <div class="card border-dark text-center bg-light shadow-lg">
-                    <div class="card-body">
-                        <i class="fad fa-cog fa-3x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
-                        @Html.ActionLink("Go", "Setup", "Home", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                        <h5 class="card-title">Setup</h5>
+                <div class="col-md-6">
+                    <div class="card border-dark text-center shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fad fa-laptop-mobile fa-3x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
+                            @Html.ActionLink("Go", "DevMonitoring", "Device", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                        <h5 class="card-title">Device Monitoring</h5>
+                        </div>
                     </div>
                 </div>
+                <div class="col-6">
+                    <div class="card border-dark text-center shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fad fa-cog fa-3x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876;"></i>
+                            @Html.ActionLink("Go", "Setup", "Home", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title">Setup</h5>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
