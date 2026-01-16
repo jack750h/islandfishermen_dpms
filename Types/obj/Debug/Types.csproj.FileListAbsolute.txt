@@ -28,3 +28,9 @@ C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.dll
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\bin\Debug\Types.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\bin\Debug\Types.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Types\obj\Debug\Types.pdb

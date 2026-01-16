@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertRepo.cs" />
+    <Compile Include="BaaderRepo.cs" />
     <Compile Include="CheckWeightRepo.cs" />
     <Compile Include="CubePieceCountRepo.cs" />
     <Compile Include="LobsterPieceCountRepo.cs" />

@@ -13,3 +13,18 @@ C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.csproj.Up2Date
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.dll
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Service.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Service.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Model.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Repository.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Types.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\DAL.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Model.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Repository.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\Types.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\bin\Release\DAL.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.csproj.Up2Date
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Service\obj\Release\Service.pdb

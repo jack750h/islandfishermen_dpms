@@ -42,6 +42,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Entities\Baader.cs" />
     <Compile Include="Entities\CheckWeight.cs" />
     <Compile Include="Entities\CubePieceCount.cs" />
     <Compile Include="Entities\AccessLevel.cs" />

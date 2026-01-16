@@ -1,0 +1,57 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "BaaderHistory";
+}
+<div class="card border-dark shadow-sm">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h5 class="card-title text-center">Baader</h5>
+        <br />
+
+        @using (Html.BeginForm("BaaderHistory", "Baader", FormMethod.Post))
+        {
+            <h3><span>Choose date and time below</span></h3>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check">
+                        @Html.CheckBox("boolOnlyLast", true, new { @class = "form-check-input", @id = "boolOnlyLast" })
+                        <label class="form-check-label" for="boolOnlyLast">
+                            Only show last data of the date range
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-5" style="margin-bottom: 10px">
+                    <label>Start Date & Time:</label>
+                    @Html.TextBox("startDateTime",
+                        ViewBag.StartDate != null
+                            ? ((DateTime)ViewBag.StartDate).ToString("yyyy-MM-ddTHH:mm")
+                            : DateTime.Now.Date.ToString("yyyy-MM-ddTHH:mm"),
+                        new { @class = "form-control", type = "datetime-local", @id = "startDateTime" })
+                </div>
+                <div class="col-md-5" style="margin-bottom: 10px">
+                    <label>End Date & Time:</label>
+                    @Html.TextBox("endDateTime",
+                        ViewBag.EndDate != null
+                            ? ((DateTime)ViewBag.EndDate).ToString("yyyy-MM-ddTHH:mm")
+                            : DateTime.Now.Date.AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm"),
+                        new { @class = "form-control", type = "datetime-local", @id = "endDateTime" })
+                </div>
+                <div class="col-md-2">
+                    <label>&nbsp;</label>
+                    <input type="submit" class="btn btn-secondary btn-block btn-full-width" value="Search" />
+                </div>
+            </div>
+            <div class="row">
+                <p class="text-danger mt-1">@ViewBag.Msg</p>
+            </div>
+        }
+
+        <br />
+        <div class="reportViewContainer">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+</div>

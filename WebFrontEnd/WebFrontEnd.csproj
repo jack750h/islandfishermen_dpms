@@ -288,6 +288,7 @@
     <Content Include="Views\Temperature\Temperature.cshtml" />
     <Content Include="Views\Temperature\DowningTemperature.cshtml" />
     <Content Include="Views\Device\DevMonitoring.cshtml" />
+    <Content Include="Views\Baader\BaaderHistory.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -315,6 +316,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\BaaderReport.rdlc" />
     <EmbeddedResource Include="Reports\CubePieceCountReport.rdlc" />
     <EmbeddedResource Include="Reports\LobsterPieceCountReport.rdlc" />
     <EmbeddedResource Include="Reports\ProductionReport.rdlc" />

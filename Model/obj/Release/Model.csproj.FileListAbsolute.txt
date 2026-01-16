@@ -4,3 +4,9 @@ C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.csproj.CoreCompileInputs.cache
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.dll
 C:\Advatek\advProjects\Island Fishermen-COOP\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\bin\Release\Model.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\bin\Release\Model.pdb
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.dll
+C:\Advatek\advProjects\IslandFishermen\Projects\DPMS\Island-Fishermen-DPMS\IslandFishermen_DPMS\Model\obj\Release\Model.pdb

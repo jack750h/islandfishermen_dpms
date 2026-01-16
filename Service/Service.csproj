@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertService.cs" />
+    <Compile Include="BaaderService.cs" />
     <Compile Include="CheckWeightService.cs" />
     <Compile Include="CubePieceCountService.cs" />
     <Compile Include="LobsterPieceCountService.cs" />
