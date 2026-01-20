@@ -21,6 +21,7 @@
                         <tr>
                             <th>@Html.DisplayNameFor(model => model.ContactName)</th>
                             <th>@Html.DisplayNameFor(model => model.ContactNumber)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContactEmail)</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -30,8 +31,9 @@
                             <tr>
                                 <td>@Html.DisplayFor(modelItem => item.ContactName)</td>
                                 <td>@Html.DisplayFor(modelItem => item.ContactNumber)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ContactEmail)</td>
                                 <td>
-                                    <a href="@Url.Action("EditContact", new { contactID = item.ContactID })" class="btn btn-warning" style="color:white;">
+                                    <a href="@Url.Action("EditContact", new { contactID = item.ContactID })" class="btn btn-warning">
                                         <i class="fas fa-pencil-alt"></i> Edit
                                     </a>
                                     <a href="@Url.Action("DeleteContact", new { contactID = item.ContactID })" class="btn btn-danger"

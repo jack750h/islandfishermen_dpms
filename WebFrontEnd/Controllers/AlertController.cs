@@ -46,6 +46,11 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Msg = "Contact Phone Number is required and cannnot be more than 12 characters";
                 return View(info);
             }
+            if (string.IsNullOrEmpty(info.ContactEmail) || string.IsNullOrWhiteSpace(info.ContactEmail) || info.ContactEmail.Length > 50)
+            {
+                ViewBag.Msg = "Contact Email is required and cannot be more than 50 characters.";
+                return View(info);
+            }
             Regex rx = new Regex(@"^\+[0-9]{11}$");
             if (!rx.IsMatch(info.ContactNumber))
             {
@@ -94,6 +99,11 @@ namespace WebFrontEnd.Controllers
             if (!service.CreateAlertContact(info))
             {
                 ViewBag.Msg = "There was a problem creating that contact, please try again or contact your system administrator!";
+                return View(info);
+            }
+            if (string.IsNullOrEmpty(info.ContactEmail) || string.IsNullOrWhiteSpace(info.ContactEmail) || info.ContactEmail.Length > 50)
+            {
+                ViewBag.Msg = "Contact Email is required and cannot be more than 50 characters.";
                 return View(info);
             }
 

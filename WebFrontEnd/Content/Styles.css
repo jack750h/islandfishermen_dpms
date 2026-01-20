@@ -101,8 +101,20 @@
     transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
-.btn-secondary {
+.btn-primary {
+    color: black;
+    background-color: #5368ed;
+    border-color: #6c757d;
+}
+
+.btn-primary:hover {
     color: white;
+    background-color: #3f56e8;
+    border-color: #565e64;
+}
+
+.btn-secondary {
+    color: black;
     background-color: #6c757d;
     border-color: #6c757d;
 }
@@ -122,6 +134,18 @@
     .btn-danger:hover {
         color: white;
         background-color: #bb2d3b;
+        border-color: #b02a37;
+    }
+
+.btn-warning {
+    color: white;
+    background-color: #f7922d;
+    border-color: #f7922d;
+}
+
+    .btn-warning:hover {
+        color: white;
+        background-color: #ed8115;
         border-color: #b02a37;
     }
 

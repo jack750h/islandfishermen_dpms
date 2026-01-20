@@ -72,7 +72,8 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("@ContactName", SqlDbType.VarChar, 100, info.ContactName, ParameterDirection.Input),
-                new ParmStruct("@ContactNumber", SqlDbType.VarChar, 12, info.ContactNumber, ParameterDirection.Input)
+                new ParmStruct("@ContactNumber", SqlDbType.VarChar, 12, info.ContactNumber, ParameterDirection.Input),
+                new ParmStruct("@ContactEmail", SqlDbType.VarChar, 50, info.ContactEmail, ParameterDirection.Input)
             };
 
             return db.SendData("spCreateContact", parms) > 0;
@@ -84,7 +85,8 @@ namespace Repository
             {
                 new ParmStruct("@ContactID", SqlDbType.Int, 0, info.ContactID, ParameterDirection.Input),
                 new ParmStruct("@ContactName", SqlDbType.VarChar, 100, info.ContactName, ParameterDirection.Input),
-                new ParmStruct("@ContactNumber", SqlDbType.VarChar, 12, info.ContactNumber, ParameterDirection.Input)
+                new ParmStruct("@ContactNumber", SqlDbType.VarChar, 12, info.ContactNumber, ParameterDirection.Input),
+                new ParmStruct("@ContactEmail", SqlDbType.VarChar, 50, info.ContactEmail, ParameterDirection.Input)
             };
 
             return db.SendData("spEditContact", parms) > 0;
@@ -106,7 +108,8 @@ namespace Repository
             {
                 ContactID = Convert.ToInt32(row["ContactID"]),
                 ContactName = row["ContactName"].ToString(),
-                ContactNumber = row["ContactNumber"].ToString()
+                ContactNumber = row["ContactNumber"].ToString(),
+                ContactEmail = row["ContactEmail"].ToString()
             };
         }
 

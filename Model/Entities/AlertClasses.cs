@@ -17,6 +17,9 @@ namespace Model
 
         [Display(Name = "Contact Number (+12223334444)")]
         public string ContactNumber { get; set; }
+
+        [Display(Name = "Contact Email")]
+        public string ContactEmail { get; set; }
     }
 
     public class Group
