@@ -33,6 +33,18 @@ namespace Service
             return chartObject;
         }
 
+        public List<LobsterPieceCount> RetrieveLobsterPieceCountCumulative(string date1)
+        {
+            var chartObject = cube_repo.GetLobsterGraphCountCumulative(date1);
+            chartObject.Select(x => new
+            {
+                TimeStart = x.IntervalTime.ToString("yyyy-MM-ddTHH:mm:ss"),
+                x.ButcheringSum
+            }).ToList();
+
+            return chartObject;
+        }
+
         public List<LobsterStationPieceCount> GetLobsterStationCount(string date)
         {
             return cube_repo.GetLobsterStationCount(date);

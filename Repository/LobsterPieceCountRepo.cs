@@ -24,7 +24,7 @@ namespace Repository
             return new LobsterPieceCount
             {
                 IntervalTime = row["interval_time"] != DBNull.Value ? Convert.ToDateTime(row["interval_time"]) : DateTime.MinValue,
-                ButcheringSum = row["Butchering - Sum of CountRate"] != DBNull.Value ? Convert.ToInt16(row["Butchering - Sum of CountRate"]) : 0,
+                ButcheringSum = row["Butchering - Sum of CountRate"] != DBNull.Value ? Convert.ToInt32(row["Butchering - Sum of CountRate"]) : 0,
               
             };
         }
@@ -61,7 +61,28 @@ namespace Repository
 
             return results;
         }
+        
+        public List<LobsterPieceCount> GetLobsterGraphCountCumulative(string date)
+        {
 
+            List<LobsterPieceCount> results = new List<LobsterPieceCount>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@StartDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+            };
+
+
+            DataTable dt = db.GetData("spGetGraphLobsterButchering2", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                results.Add(SerializedLobsterCountData(row));
+            }
+
+
+            return results;
+        }
         public List<LobsterStationPieceCount> GetLobsterStationCount(string date)
         {
 

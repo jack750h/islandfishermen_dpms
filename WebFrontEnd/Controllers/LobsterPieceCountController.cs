@@ -57,9 +57,13 @@ namespace WebFrontEnd.Controllers
 
             var DataPoints = service.RetrieveLobsterPieceCount(start.ToString("yyyy-MM-dd"));
 
+            var DataPointsCumulative = service.RetrieveLobsterPieceCountCumulative(start.ToString("yyyy-MM-dd"));
+
             var StationCount = service.GetLobsterStationCount2(startDateTime, endDateTime);
 
-            GetLobsterPieceCountGraphAndReport2(startDateTime, endDateTime, DataPoints, StationCount);
+           // var StationCount = service.GetLobsterStationCount2(startDateTime, endDateTime);
+
+            GetLobsterPieceCountGraphAndReport2(startDateTime, endDateTime, DataPoints, DataPointsCumulative, StationCount);
 
             return View();
         }
@@ -113,6 +117,7 @@ namespace WebFrontEnd.Controllers
                 .ToList();
 
             //Cumulative Graph
+            //var cumulativeFiltered = stationCount.ToList();
             var cumulativeFiltered = stationCount.Where(x => x.TotalCount > 0).OrderBy(x => x.TransDateTime).ToList();
             int totalCount = cumulativeFiltered.Sum(x => x.TotalCount);
 
@@ -149,7 +154,7 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        public ActionResult GetLobsterPieceCountGraphAndReport2(DateTime? startDate, DateTime? endDate, List<LobsterPieceCount> raw, List<LobsterStationPieceCount> stationCount)
+        public ActionResult GetLobsterPieceCountGraphAndReport2(DateTime? startDate, DateTime? endDate, List<LobsterPieceCount> raw, List<LobsterPieceCount> raw2, List<LobsterStationPieceCount> stationCount)
         {
            // var selectedDate = date ?? DateTime.Now;
 
@@ -172,8 +177,14 @@ namespace WebFrontEnd.Controllers
                 .OrderBy(x => x)
                 .ToList();
 
+             var labelsCumulative = raw2
+                .Select(d => d.IntervalTime.ToString("HH:mm"))
+                .OrderBy(x => x)
+                .ToList();
+
             //Cumulative Graph
             var cumulativeFiltered = stationCount.Where(x => x.TotalCount > 0).OrderBy(x => x.TransDateTime).ToList();
+            //var cumulativeFiltered = stationCount.OrderBy(x => x.TransDateTime).ToList();
             int totalCount = cumulativeFiltered.Sum(x => x.TotalCount);
 
             //First and last timestamps
@@ -197,12 +208,12 @@ namespace WebFrontEnd.Controllers
             }
 
 
-            // Pass data as ViewBag to the view
+            //// Pass data as ViewBag to the view
             ViewBag.Labels = JsonConvert.SerializeObject(labels);
             ViewBag.Dataset1 = JsonConvert.SerializeObject(dataset1Dict1);
             ViewBag.DateInitial = Convert.ToDateTime(startDate).ToString("dddd, MMMM dd, yyyy");
 
-            ViewBag.CumulativeLabels = JsonConvert.SerializeObject(labels);
+            ViewBag.CumulativeLabels = JsonConvert.SerializeObject(labelsCumulative);
             ViewBag.CumulativeData = JsonConvert.SerializeObject(yLabels);
             ViewBag.CumulativeTotalCount = JsonConvert.SerializeObject(totalCount);
 
