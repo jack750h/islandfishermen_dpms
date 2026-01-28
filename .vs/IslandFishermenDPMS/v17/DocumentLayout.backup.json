@@ -3,23 +3,31 @@
   "WorkspaceRootPath": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\reports\\cubepiececountreport.rdlc||{46F6D2A1-5E86-4080-A799-01F3D0E23796}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\reports\\cubepiececountreport.rdlc||{46F6D2A1-5E86-4080-A799-01F3D0E23796}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\views\\cubepiececount\\cubepiececount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\cubepiececount\\cubepiececount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\controllers\\lobsterpiececountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\lobsterpiececountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\repository\\lobsterpiececountrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\repository\\lobsterpiececountrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|solutionrelative:repository\\lobsterpiececountrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\service\\lobsterpiececountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\service\\lobsterpiececountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|solutionrelative:service\\lobsterpiececountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\views\\lobsterpiececount\\lobsterpiececount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\webfrontend\\views\\lobsterpiececount\\lobsterpiececount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\lobsterpiececount\\lobsterpiececount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\islandfishermen\\projects\\dpms\\island-fishermen-dpms\\islandfishermen_dpms\\webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     }
   ],
@@ -30,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -38,7 +46,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
+              "Title": "CubePieceCountReport.rdlc [Design]",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Reports\\CubePieceCountReport.rdlc",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Reports\\CubePieceCountReport.rdlc",
+              "ToolTip": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Reports\\CubePieceCountReport.rdlc [Design]",
+              "RelativeToolTip": "WebFrontEnd\\Reports\\CubePieceCountReport.rdlc [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001755|",
+              "WhenOpened": "2026-01-28T18:40:19.614Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CubePieceCount.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\CubePieceCount\\CubePieceCount.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\CubePieceCount\\CubePieceCount.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\CubePieceCount\\CubePieceCount.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\CubePieceCount\\CubePieceCount.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-28T18:39:32.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Web.config",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Web.config",
               "RelativeDocumentMoniker": "WebFrontEnd\\Web.config",
@@ -51,7 +84,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "LobsterPieceCountService.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\Service\\LobsterPieceCountService.cs",
               "RelativeDocumentMoniker": "Service\\LobsterPieceCountService.cs",
@@ -59,12 +92,11 @@
               "RelativeToolTip": "Service\\LobsterPieceCountService.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAAwwCYAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T17:19:10.237Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-28T17:19:10.237Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "LobsterPieceCountRepo.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\Repository\\LobsterPieceCountRepo.cs",
               "RelativeDocumentMoniker": "Repository\\LobsterPieceCountRepo.cs",
@@ -72,25 +104,24 @@
               "RelativeToolTip": "Repository\\LobsterPieceCountRepo.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAgwBoAAABkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T15:47:26.226Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-28T15:47:26.226Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "LobsterPieceCountController.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Controllers\\LobsterPieceCountController.cs",
               "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\LobsterPieceCountController.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Controllers\\LobsterPieceCountController.cs",
               "RelativeToolTip": "WebFrontEnd\\Controllers\\LobsterPieceCountController.cs",
-              "ViewState": "AgIAAHEAAAAAAAAAAAAgwMQAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAgwIgAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-28T13:30:56.291Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "LobsterPieceCount.cshtml",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\IslandFishermen\\Projects\\DPMS\\Island-Fishermen-DPMS\\IslandFishermen_DPMS\\WebFrontEnd\\Views\\LobsterPieceCount\\LobsterPieceCount.cshtml",
               "RelativeDocumentMoniker": "WebFrontEnd\\Views\\LobsterPieceCount\\LobsterPieceCount.cshtml",
@@ -98,8 +129,7 @@
               "RelativeToolTip": "WebFrontEnd\\Views\\LobsterPieceCount\\LobsterPieceCount.cshtml",
               "ViewState": "AgIAADYAAAAAAAAAAAAAAEoAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-28T13:17:45.35Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-28T13:17:45.35Z"
             }
           ]
         }
